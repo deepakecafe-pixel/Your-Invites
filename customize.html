@@ -1,0 +1,1042 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Wedding Invitation — Your Invites</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B2438',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFECED',
+        'on-primary-container': '#66041F',
+        'secondary': '#D6B477',
+        'on-secondary': '#271900',
+        'secondary-container': '#FFEFD7',
+        'on-secondary-container': '#412D00',
+        'background': '#FFFDF9',
+        'on-background': '#282321',
+        'surface': '#F8F3ED',
+        'on-surface': '#282321',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EEE0D7',
+        'on-surface-variant': '#665C56',
+        'muted-text': '#81766F',
+        'outline': '#D1C4BC',
+        'outline-variant': '#E6DDD6',
+        'success': '#206B4A',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'ink-dark': '#24151D',
+        'on-ink-dark': '#FFFDF9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'script': ['"Great Vibes"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'script-lg': ['40px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+        'script-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'card-hover': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Wizard Bar -->
+    <header class="sticky top-0 z-30 bg-background border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-3 min-h-[5rem] flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <a href="index.html" class="inline-flex items-center gap-gutter-xs rounded-full border border-outline bg-surface-container-lowest text-on-surface px-gutter-md py-2 font-label text-label-sm whitespace-nowrap hover:bg-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Templates</span>
+          </a>
+          <div class="hidden sm:flex items-center gap-gutter-sm">
+            <span id="headerTplName" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Royal Purple Luxe</span>
+            <span id="headerTplTier" class="rounded-full bg-secondary text-on-secondary px-2.5 py-0.5 font-label text-label-sm">Free</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span id="saveToast" hidden class="font-label text-label-sm text-success flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span>Saved</span>
+          </span>
+          <button id="saveProgressBtn" type="button" class="inline-flex items-center gap-gutter-xs rounded-full border border-outline bg-surface-container-lowest text-on-surface px-gutter-md py-2 font-label text-label-sm whitespace-nowrap hover:bg-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+            <span>Save Progress</span>
+          </button>
+          <a id="headerPreviewBtn" href="preview.html?tpl=royal-purple" class="hidden sm:inline-flex items-center gap-gutter-xs rounded-full border border-outline bg-surface-container-lowest text-on-surface px-gutter-md py-2 font-label text-label-sm whitespace-nowrap hover:bg-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fullscreen</span>
+            <span>Preview</span>
+          </a>
+          <a href="dashboard.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm whitespace-nowrap">
+            <span>Dashboard</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 8-Step Progress Bar -->
+      <div class="bg-surface border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-2.5 flex items-center justify-between gap-gutter-md overflow-x-auto no-scrollbar">
+          <div class="flex items-center gap-gutter-xs" role="tablist" aria-label="Wizard steps">
+            <button type="button" data-step="1" class="step-tab rounded-full bg-primary text-on-primary px-3 py-1.5 font-label text-label-sm whitespace-nowrap">1. Couple</button>
+            <button type="button" data-step="2" class="step-tab rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-3 py-1.5 font-label text-label-sm whitespace-nowrap">2. Family</button>
+            <button type="button" data-step="3" class="step-tab rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-3 py-1.5 font-label text-label-sm whitespace-nowrap">3. Wedding</button>
+            <button type="button" data-step="4" class="step-tab rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-3 py-1.5 font-label text-label-sm whitespace-nowrap">4. Functions</button>
+            <button type="button" data-step="5" class="step-tab rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-3 py-1.5 font-label text-label-sm whitespace-nowrap">5. Quotes</button>
+            <button type="button" data-step="6" class="step-tab rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-3 py-1.5 font-label text-label-sm whitespace-nowrap">6. Photos</button>
+            <button type="button" data-step="7" class="step-tab rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-3 py-1.5 font-label text-label-sm whitespace-nowrap">7. RSVP</button>
+            <button type="button" data-step="8" class="step-tab rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-3 py-1.5 font-label text-label-sm whitespace-nowrap">8. Publish</button>
+          </div>
+          <span id="stepCounter" class="font-label text-label-sm text-primary whitespace-nowrap tabular-nums">Step 1 of 8</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Split-Screen Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-xl py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Column: Guided 8-Step Form -->
+      <section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Step 1: Couple Information -->
+        <div class="step-panel flex flex-col gap-gutter-md" data-panel="1">
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-wider text-primary">Step 1 · Couple Information</span>
+            <h1 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Tell Us About the Bride &amp; Groom</h1>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="groomName" class="font-label text-label-sm text-on-surface">Groom Full Name</label>
+              <input id="groomName" type="text" value="Aarav Sharma" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md text-on-background">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="groomNick" class="font-label text-label-sm text-on-surface">Groom Display / Nickname (Optional)</label>
+              <input id="groomNick" type="text" value="Aarav" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md text-on-background">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="brideName" class="font-label text-label-sm text-on-surface">Bride Full Name</label>
+              <input id="brideName" type="text" value="Meera Kapoor" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md text-on-background">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="brideNick" class="font-label text-label-sm text-on-surface">Bride Display / Nickname (Optional)</label>
+              <input id="brideNick" type="text" value="Meera" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md text-on-background">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
+            <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md">
+              <img id="groomPhotoPreview" src="wizard-assets/image_1.png" alt="Groom portrait" class="w-14 h-14 rounded-full object-cover">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface">Groom Photo (Optional)</span>
+                <label class="cursor-pointer font-label text-label-sm text-primary underline">Upload Photo<input id="groomPhotoUpload" type="file" accept="image/*" class="hidden"></label>
+              </div>
+            </div>
+            <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md">
+              <img id="bridePhotoPreview" src="wizard-assets/image_2.png" alt="Bride portrait" class="w-14 h-14 rounded-full object-cover">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface">Bride Photo (Optional)</span>
+                <label class="cursor-pointer font-label text-label-sm text-primary underline">Upload Photo<input id="bridePhotoUpload" type="file" accept="image/*" class="hidden"></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Family Information -->
+        <div class="step-panel flex flex-col gap-gutter-md" data-panel="2" hidden>
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-wider text-primary">Step 2 · Family Information</span>
+            <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Honour Both Families</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="groomFather" class="font-label text-label-sm text-on-surface">Groom&#39;s Father&#39;s Name</label>
+              <input id="groomFather" type="text" value="Shri Rajesh Sharma" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="groomMother" class="font-label text-label-sm text-on-surface">Groom&#39;s Mother&#39;s Name</label>
+              <input id="groomMother" type="text" value="Smt. Sunita Sharma" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <label for="groomGrand" class="font-label text-label-sm text-on-surface">Groom&#39;s Grandparents (Optional)</label>
+              <input id="groomGrand" type="text" value="Late Shri Mohanlal &amp; Smt. Kamla Devi Sharma" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="brideFather" class="font-label text-label-sm text-on-surface">Bride&#39;s Father&#39;s Name</label>
+              <input id="brideFather" type="text" value="Shri Vikram Kapoor" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="brideMother" class="font-label text-label-sm text-on-surface">Bride&#39;s Mother&#39;s Name</label>
+              <input id="brideMother" type="text" value="Smt. Anjali Kapoor" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <label for="familyFormat" class="font-label text-label-sm text-on-surface">How Family Names Appear</label>
+              <select id="familyFormat" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+                <option value="son-daughter">Traditional (&#34;Son of / Daughter of&#34;)</option>
+                <option value="together">Together With Their Families</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Wedding Information -->
+        <div class="step-panel flex flex-col gap-gutter-md" data-panel="3" hidden>
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-wider text-primary">Step 3 · Wedding Information</span>
+            <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Date, Venue &amp; Location</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="weddingDate" class="font-label text-label-sm text-on-surface">Wedding Date</label>
+              <input id="weddingDate" type="date" value="2027-02-27" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="weddingTime" class="font-label text-label-sm text-on-surface">Muhurat / Ceremony Time</label>
+              <input id="weddingTime" type="text" value="7:00 PM" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <label for="venueName" class="font-label text-label-sm text-on-surface">Wedding Venue Name</label>
+              <input id="venueName" type="text" value="The Oberoi Udaivilas" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="venueCity" class="font-label text-label-sm text-on-surface">City</label>
+              <input id="venueCity" type="text" value="Udaipur" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="venueState" class="font-label text-label-sm text-on-surface">State</label>
+              <input id="venueState" type="text" value="Rajasthan" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <label for="venueAddress" class="font-label text-label-sm text-on-surface">Full Venue Address</label>
+              <input id="venueAddress" type="text" value="Badi-Gorela-Mulla Talai Rd, Haridasji Ki Magri, Udaipur, RJ 313001" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <label for="mapsUrl" class="font-label text-label-sm text-on-surface">Google Maps Location URL</label>
+              <input id="mapsUrl" type="url" value="https://maps.google.com/?q=The+Oberoi+Udaivilas+Udaipur" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Wedding Functions -->
+        <div class="step-panel flex flex-col gap-gutter-md" data-panel="4" hidden>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="font-label text-label-sm uppercase tracking-wider text-primary">Step 4 · Wedding Functions</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Celebrations &amp; Rituals</h2>
+            </div>
+            <button id="addFnBtn" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Add Function</span>
+            </button>
+          </div>
+          <div id="functionsList" class="flex flex-col gap-gutter-sm"></div>
+        </div>
+
+        <!-- Step 5: Quotes & Invitation Messages -->
+        <div class="step-panel flex flex-col gap-gutter-md" data-panel="5" hidden>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="font-label text-label-sm uppercase tracking-wider text-primary">Step 5 · Quotes &amp; Messages</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Personalise Your Words</h2>
+            </div>
+            <button id="resetQuotesBtn" type="button" class="rounded-full border border-outline px-gutter-md py-1.5 font-label text-label-sm text-on-surface hover:bg-surface">Reset to Default</button>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="quoteWelcome" class="font-label text-label-sm text-on-surface">Welcome Invocation</label>
+              <input id="quoteWelcome" type="text" value="Shree Ganeshay Namah" class="live-input rounded-sm border border-outline bg-background px-3 py-2 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="quoteMain" class="font-label text-label-sm text-on-surface">Main Wedding Invitation Message</label>
+              <textarea id="quoteMain" rows="3" class="live-input rounded-sm border border-outline bg-background px-3 py-2 font-body text-body-md">With the blessings of our elders, we joyfully invite you to celebrate the union of our hearts and families.</textarea>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="quoteClosing" class="font-label text-label-sm text-on-surface">Closing Message</label>
+              <input id="quoteClosing" type="text" value="Your presence and blessings are the greatest gift." class="live-input rounded-sm border border-outline bg-background px-3 py-2 font-body text-body-md">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 6: Photos & Gallery -->
+        <div class="step-panel flex flex-col gap-gutter-md" data-panel="6" hidden>
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-wider text-primary">Step 6 · Photos &amp; Gallery</span>
+            <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Our Moments (3–9 Photos)</h2>
+          </div>
+          <div class="border-2 border-dashed border-outline rounded-md p-gutter-lg text-center bg-surface flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">add_photo_alternate</span>
+            <p class="font-body text-body-md text-on-surface-variant">Upload pre-wedding, couple, and family photographs. Images are automatically optimised for fast mobile loading.</p>
+            <label class="mt-gutter-xs cursor-pointer inline-flex items-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">
+              Choose Photos (3–9)
+              <input id="galleryUpload" type="file" accept="image/*" multiple class="hidden">
+            </label>
+          </div>
+          <div id="galleryStatus" class="font-label text-label-sm text-on-surface-variant" hidden></div>
+          <div id="galleryThumbs" class="grid grid-cols-3 gap-gutter-sm">
+            <div class="relative aspect-square rounded-sm overflow-hidden border border-outline-variant"><img src="wizard-assets/image_1.png" alt="Moment 1" class="w-full h-full object-cover"></div>
+            <div class="relative aspect-square rounded-sm overflow-hidden border border-outline-variant"><img src="wizard-assets/image_2.png" alt="Moment 2" class="w-full h-full object-cover"></div>
+            <div class="relative aspect-square rounded-sm overflow-hidden border border-outline-variant"><img src="wizard-assets/image_3.png" alt="Moment 3" class="w-full h-full object-cover"></div>
+          </div>
+        </div>
+
+        <!-- Step 7: RSVP Information -->
+        <div class="step-panel flex flex-col gap-gutter-md" data-panel="7" hidden>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-sm uppercase tracking-wider text-primary">Step 7 · RSVP Information</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Guest Response Settings</h2>
+            </div>
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+              <input id="rsvpEnabled" type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+              <span class="font-label text-label-sm text-on-surface">Enable RSVP</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="rsvpContact" class="font-label text-label-sm text-on-surface">RSVP Contact Person</label>
+              <input id="rsvpContact" type="text" value="Rajesh Sharma" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="rsvpWhatsapp" class="font-label text-label-sm text-on-surface">WhatsApp Number</label>
+              <input id="rsvpWhatsapp" type="tel" value="+91 98290 12345" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="rsvpDeadline" class="font-label text-label-sm text-on-surface">RSVP Deadline</label>
+              <input id="rsvpDeadline" type="date" value="2027-02-10" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="rsvpEmail" class="font-label text-label-sm text-on-surface">Email (Optional)</label>
+              <input id="rsvpEmail" type="email" value="rsvp@aaravmeera.in" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 8: Final Customisation & Publish -->
+        <div class="step-panel flex flex-col gap-gutter-md" data-panel="8" hidden>
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-wider text-primary">Step 8 · Final Customisation</span>
+            <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Your Wedding Website Is Almost Ready!</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="themeColor" class="font-label text-label-sm text-on-surface">Colour Theme</label>
+              <select id="themeColor" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+                <option value="crimson">Royal Crimson &amp; Gold</option>
+                <option value="plum">Imperial Plum &amp; Champagne</option>
+                <option value="emerald">Emerald &amp; Ivory</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="musicToggle" class="font-label text-label-sm text-on-surface">Background Shehnai / Flute Music</label>
+              <select id="musicToggle" class="live-input rounded-sm border border-outline bg-background px-3 py-2.5 font-body text-body-md">
+                <option value="on">On (Guest Can Mute)</option>
+                <option value="off">Off</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex justify-between"><span class="font-label text-label-sm text-on-surface-variant">Selected Template</span><span id="summaryTplName" class="font-label text-label-sm text-on-surface">Royal Purple Luxe</span></div>
+            <div class="flex justify-between"><span class="font-label text-label-sm text-on-surface-variant">Couple</span><span id="summaryCouple" class="font-label text-label-sm text-on-surface">Aarav &amp; Meera</span></div>
+            <div class="flex justify-between"><span class="font-label text-label-sm text-on-surface-variant">Wedding URL</span><span id="summarySlug" class="font-label text-label-sm text-primary">weddingstories.in/w/aarav-meera</span></div>
+          </div>
+
+          <button id="publishBtn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary py-3.5 px-gutter-lg font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">rocket_launch</span>
+            <span>Publish My Wedding Website</span>
+          </button>
+
+          <!-- Share Card (shown after Publish) -->
+          <div id="publishedCard" hidden class="bg-primary-container border border-primary rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <p class="font-title text-title-md text-on-primary-container">Congratulations! Your Wedding Website Is Live.</p>
+            <p id="publishedUrlText" class="font-label text-label-sm text-on-primary-container bg-background px-3 py-2 rounded-sm border border-outline-variant">https://weddingstories.in/w/aarav-meera</p>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button id="copyUrlBtn" type="button" class="rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">Copy Link</button>
+              <a id="waShareBtn" href="https://wa.me/?text=We%20invite%20you%20to%20our%20wedding!%20https%3A%2F%2Fweddingstories.in%2Fw%2Faarav-meera" target="_blank" rel="noopener" class="rounded-full bg-success text-on-success px-gutter-md py-2 font-label text-label-sm">Share on WhatsApp</a>
+              <a id="openPreviewBtn" href="invitation-preview.html" class="rounded-full border border-outline bg-background text-on-surface px-gutter-md py-2 font-label text-label-sm">Open Wedding Website</a>
+              <a id="openRealTemplateBtn" href="templates/royal-purple/index.html?custom=1" target="_blank" rel="noopener" class="rounded-full border border-outline bg-background text-on-surface px-gutter-md py-2 font-label text-label-sm">Open Full Template ↗</a>
+              <a id="choosePlanBtn" href="pricing.html?tpl=royal-purple" class="rounded-full bg-secondary text-on-secondary px-gutter-md py-2 font-label text-label-sm">Choose Plan &amp; Validity (₹999+)</a>
+              <a href="dashboard.html" class="rounded-full border border-outline bg-background text-on-surface px-gutter-md py-2 font-label text-label-sm">Customer Dashboard</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step Footer Controls -->
+        <div class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+          <button id="prevStepBtn" type="button" disabled class="rounded-full border border-outline bg-surface-container-lowest text-on-surface px-gutter-lg py-2.5 font-label text-label-lg disabled:opacity-40">Back</button>
+          <button id="nextStepBtn" type="button" class="rounded-full bg-primary text-on-primary px-gutter-lg py-2.5 font-label text-label-lg">Continue</button>
+        </div>
+      </section>
+
+      <!-- Right Column: Real-Time Mobile Website Preview -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-36 flex flex-col items-center gap-gutter-sm">
+        <div class="w-full max-w-sm flex items-center justify-between gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase tracking-wider text-primary">Live Mobile Preview</span>
+          <div class="flex items-center gap-1 bg-surface-container-lowest border border-outline-variant rounded-full p-0.5">
+            <button type="button" id="pvModeCard" class="rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-sm">Live Card</button>
+            <button type="button" id="pvModeReal" class="rounded-full text-on-surface-variant px-2.5 py-1 font-label text-label-sm">Real Template</button>
+          </div>
+        </div>
+
+        <div id="pvRealWrap" class="w-full max-w-sm bg-ink-dark rounded-xl p-2.5 shadow-xl border border-outline" hidden>
+          <p id="pvStandaloneNote" hidden class="text-xs text-secondary text-center pb-2 px-2">This standalone design previews with sample data here. Your custom details are saved and shown in Live Card &amp; Published Preview.</p>
+          <div class="bg-ink-dark rounded-lg overflow-hidden border border-outline-variant">
+            <iframe id="pvRealIframe" title="Real Wedding Template" class="w-full h-[540px] bg-ink-dark border-0"></iframe>
+          </div>
+        </div>
+
+        <div id="pvCardWrap" class="w-full max-w-sm bg-ink-dark rounded-xl p-2.5 shadow-xl border border-outline">
+          <div class="bg-background rounded-lg overflow-hidden border border-outline-variant flex flex-col">
+            <div class="relative min-h-[340px] flex flex-col justify-between p-gutter-lg text-center bg-ink-dark text-on-ink-dark">
+              <img id="pvCardBgImg" alt="Live preview background" class="absolute inset-0 w-full h-full object-cover opacity-40">
+              <div class="absolute inset-0 bg-ink-dark/60" aria-hidden="true"></div>
+              <span id="pvWelcome" class="relative z-10 font-label text-label-sm uppercase tracking-widest text-secondary">Shree Ganeshay Namah</span>
+              <div class="relative z-10 flex flex-col gap-gutter-xs">
+                <h3 id="pvCouple" class="font-script text-script-lg text-on-ink-dark">Aarav &amp; Meera</h3>
+                <p id="pvDate" class="font-headline text-title-lg text-secondary">27 February 2027</p>
+                <p id="pvVenue" class="font-body text-body-md text-on-ink-dark">The Oberoi Udaivilas · Udaipur</p>
+              </div>
+              <p id="pvQuote" class="relative z-10 font-body text-body-md text-on-ink-dark">With the blessings of our elders, we joyfully invite you to celebrate the union of our hearts and families.</p>
+            </div>
+
+            <div class="p-gutter-md bg-background border-b border-outline-variant text-center flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-primary">With Family Blessings</span>
+              <p id="pvGroomParents" class="font-body text-body-md text-on-surface">Aarav Sharma · Son of Shri Rajesh &amp; Smt. Sunita Sharma</p>
+              <p id="pvBrideParents" class="font-body text-body-md text-on-surface">Meera Kapoor · Daughter of Shri Vikram &amp; Smt. Anjali Kapoor</p>
+            </div>
+
+            <div class="p-gutter-md bg-surface flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-primary text-center">Wedding Functions</span>
+              <div id="pvEvents" class="flex flex-col gap-gutter-xs"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script>
+    (function () {
+      let currentStep = 1;
+      const totalSteps = 8;
+      let uploadedPhotos = [];
+      let lastSavedId = null;
+
+      const WIZARD_TPL_MAP = {
+        'royal-purple': { name: 'Royal Purple Luxe', tier: 'Free', img: 'images/image_2.png', dynamic: true },
+        'emerald-green': { name: 'Emerald Garden', tier: 'Free', img: 'images/image_3.png', dynamic: true },
+        'royal-blue': { name: 'Royal Blue Heritage', tier: 'Premium', img: 'images/image_4.png', dynamic: true },
+        'ivory': { name: 'Chandan & Priti Floral', tier: 'Premium', img: 'images/image_5.png', dynamic: false },
+        'south-indian': { name: 'Temple Blessings', tier: 'Free', img: 'templates/south-indian/marketplace-cover.jpg', dynamic: true },
+        'ram-sita': { name: 'Ram Sita Vivah', tier: 'Premium', img: 'images/image_9.png', dynamic: false },
+        'radha-krishna-premium': { name: 'Radha Krishna Premium', tier: 'Premium', img: 'templates/radha-krishna-premium/marketplace-cover.jpg', dynamic: false },
+        'purple': { name: 'Purple Velvet Luxe', tier: 'Free', img: 'images/image_10.png', dynamic: true },
+        'burgundy-royal': { name: 'Burgundy Royal', tier: 'Premium', img: 'images/image_8.png', dynamic: true },
+        'south-indian-scroll': { name: 'South Indian Scroll', tier: 'Premium', img: 'images/image_11.png', dynamic: false }
+      };
+
+      const tplParam = new URLSearchParams(window.location.search).get('tpl');
+      const activeTpl = (tplParam && WIZARD_TPL_MAP[tplParam]) ? tplParam : 'royal-purple';
+      const tplInfo = WIZARD_TPL_MAP[activeTpl];
+
+      let functionsData = [
+        { name: 'Ganesh Pujan', date: '26 Feb 2027', time: '10:00 AM', venue: 'Courtyard Lawns' },
+        { name: 'Haldi & Mehendi', date: '26 Feb 2027', time: '2:00 PM', venue: 'Poolside Pavilion' },
+        { name: 'Sangeet Night', date: '26 Feb 2027', time: '7:30 PM', venue: 'Darbar Hall' },
+        { name: 'Baraat & Phere', date: '27 Feb 2027', time: '5:00 PM', venue: 'Royal Mandap' },
+        { name: 'Grand Reception', date: '27 Feb 2027', time: '8:30 PM', venue: 'Lakefront Terrace' }
+      ];
+
+      function escAttr(str) {
+        return String(str || '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      function sanitizePhone(raw) {
+        return String(raw || '').replace(/\D+/g, '');
+      }
+
+      function readJson(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJson(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function compressImage(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              const maxDim = 1200;
+              const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', 0.72));
+            };
+            img.onerror = () => reject(new Error('Could not read image'));
+            img.src = reader.result;
+          };
+          reader.onerror = () => reject(new Error('File read failed'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function showToast(msg, isError) {
+        const toast = document.getElementById('saveToast');
+        if (!toast) return;
+        const label = toast.querySelector('span:last-child');
+        const icon = toast.querySelector('.material-symbols-outlined');
+        if (label) label.textContent = msg;
+        if (icon) icon.textContent = isError ? 'error' : 'check_circle';
+        toast.classList.toggle('text-success', !isError);
+        toast.classList.toggle('text-error', !!isError);
+        toast.hidden = false;
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { toast.hidden = true; }, 2400);
+      }
+
+      function collectWeddingData(status) {
+        const gFull = document.getElementById('groomName').value.trim();
+        const bFull = document.getElementById('brideName').value.trim();
+        const gNick = document.getElementById('groomNick').value.trim() || gFull.split(/\s+/)[0] || 'Groom';
+        const bNick = document.getElementById('brideNick').value.trim() || bFull.split(/\s+/)[0] || 'Bride';
+        const gFather = document.getElementById('groomFather').value.trim();
+        const gMother = document.getElementById('groomMother').value.trim();
+        const bFather = document.getElementById('brideFather').value.trim();
+        const bMother = document.getElementById('brideMother').value.trim();
+        const familyFormat = document.getElementById('familyFormat').value;
+        const weddingDate = document.getElementById('weddingDate').value;
+        const phone = sanitizePhone(document.getElementById('rsvpWhatsapp').value);
+        const groomParents = [gFather, gMother].filter(Boolean).join(' & ');
+        const brideParents = [bFather, bMother].filter(Boolean).join(' & ');
+
+        const data = {
+          id: lastSavedId || ('WS-' + Date.now()),
+          template: activeTpl,
+          status: status || 'Draft',
+          updatedAt: new Date().toISOString(),
+          groom: gNick,
+          bride: bNick,
+          groomFull: gFull || gNick,
+          brideFull: bFull || bNick,
+          groomFather: gFather,
+          groomMother: gMother,
+          groomGrand: document.getElementById('groomGrand').value.trim(),
+          brideFather: bFather,
+          brideMother: bMother,
+          familyFormat,
+          groomParents: groomParents ? (familyFormat === 'together' ? 'Family of ' + groomParents : 'Son of ' + groomParents) : '',
+          brideParents: brideParents ? (familyFormat === 'together' ? 'Family of ' + brideParents : 'Daughter of ' + brideParents) : '',
+          weddingDate,
+          weddingTime: document.getElementById('weddingTime').value.trim(),
+          countdownTo: weddingDate ? (weddingDate + 'T19:00:00+05:30') : '',
+          venue: document.getElementById('venueName').value.trim(),
+          city: document.getElementById('venueCity').value.trim(),
+          state: document.getElementById('venueState').value.trim(),
+          address: document.getElementById('venueAddress').value.trim(),
+          mapsUrl: document.getElementById('mapsUrl').value.trim(),
+          phone,
+          rsvpEnabled: document.getElementById('rsvpEnabled').checked,
+          rsvpContact: document.getElementById('rsvpContact').value.trim(),
+          rsvpWhatsapp: document.getElementById('rsvpWhatsapp').value.trim(),
+          rsvpDeadline: document.getElementById('rsvpDeadline').value,
+          rsvpEmail: document.getElementById('rsvpEmail').value.trim(),
+          quoteWelcome: document.getElementById('quoteWelcome').value.trim(),
+          quoteMain: document.getElementById('quoteMain').value.trim(),
+          quoteClosing: document.getElementById('quoteClosing').value.trim(),
+          themeColor: document.getElementById('themeColor').value,
+          musicToggle: document.getElementById('musicToggle').value,
+          functions: functionsData.map((f) => [f.name.trim(), f.date.trim(), f.time.trim(), f.venue.trim()]).filter((f) => f[0])
+        };
+        if (uploadedPhotos.length) data.photos = uploadedPhotos;
+        return data;
+      }
+
+      function persistWeddingData(status, addToList) {
+        const data = collectWeddingData(status);
+        const ok = writeJson('ws_wedding_data', data);
+        if (!ok) {
+          showToast('Storage full — use fewer/smaller photos', true);
+          return null;
+        }
+        if (addToList) {
+          lastSavedId = data.id;
+          const all = readJson('ws_invitations', []);
+          const existingIdx = all.findIndex((x) => x && x.id === data.id);
+          if (existingIdx >= 0) all[existingIdx] = data;
+          else all.push(data);
+          writeJson('ws_invitations', all);
+        }
+        return data;
+      }
+
+      function reloadRealIframe() {
+        const realIframe = document.getElementById('pvRealIframe');
+        if (!realIframe) return;
+        const targetSrc = 'templates/' + activeTpl + '/index.html?custom=1';
+        try {
+          if (realIframe.contentWindow && realIframe.getAttribute('src') === targetSrc) {
+            realIframe.contentWindow.location.reload();
+          } else {
+            realIframe.src = targetSrc;
+          }
+        } catch (_) {
+          realIframe.src = targetSrc + '&t=' + Date.now();
+        }
+      }
+
+      function applyTemplateInfo() {
+        const sumTpl = document.getElementById('summaryTplName');
+        const headerTpl = document.getElementById('headerTplName');
+        const headerTier = document.getElementById('headerTplTier');
+        const realIframe = document.getElementById('pvRealIframe');
+        const cardBg = document.getElementById('pvCardBgImg');
+        const openRealBtn = document.getElementById('openRealTemplateBtn');
+        const headerPrevBtn = document.getElementById('headerPreviewBtn');
+        const planBtn = document.getElementById('choosePlanBtn');
+        const standaloneNote = document.getElementById('pvStandaloneNote');
+
+        document.title = 'Customize ' + tplInfo.name + ' — Your Invites';
+        if (sumTpl) sumTpl.textContent = tplInfo.name;
+        if (headerTpl) headerTpl.textContent = tplInfo.name;
+        if (headerTier) headerTier.textContent = tplInfo.tier;
+        if (realIframe) realIframe.src = 'templates/' + activeTpl + '/index.html?custom=1';
+        if (cardBg) cardBg.src = tplInfo.img;
+        if (openRealBtn) openRealBtn.href = 'templates/' + activeTpl + '/index.html?custom=1';
+        if (headerPrevBtn) headerPrevBtn.href = 'preview.html?tpl=' + encodeURIComponent(activeTpl);
+        if (planBtn) planBtn.href = 'pricing.html?tpl=' + encodeURIComponent(activeTpl);
+        if (standaloneNote) standaloneNote.hidden = !!tplInfo.dynamic;
+      }
+
+      function hydrateFromStorage() {
+        const saved = readJson('ws_wedding_data', null);
+        if (!saved || typeof saved !== 'object') return;
+        if (saved.template && saved.template !== activeTpl) return;
+
+        const setVal = (id, v) => {
+          const el = document.getElementById(id);
+          if (el && typeof v === 'string' && v !== '') el.value = v;
+        };
+        if (saved.id) lastSavedId = saved.id;
+        setVal('groomName', saved.groomFull);
+        setVal('groomNick', saved.groom);
+        setVal('brideName', saved.brideFull);
+        setVal('brideNick', saved.bride);
+        setVal('groomFather', saved.groomFather);
+        setVal('groomMother', saved.groomMother);
+        setVal('groomGrand', saved.groomGrand);
+        setVal('brideFather', saved.brideFather);
+        setVal('brideMother', saved.brideMother);
+        setVal('familyFormat', saved.familyFormat);
+        setVal('weddingDate', saved.weddingDate);
+        setVal('weddingTime', saved.weddingTime);
+        setVal('venueName', saved.venue);
+        setVal('venueCity', saved.city);
+        setVal('venueState', saved.state);
+        setVal('venueAddress', saved.address);
+        setVal('mapsUrl', saved.mapsUrl);
+        setVal('quoteWelcome', saved.quoteWelcome);
+        setVal('quoteMain', saved.quoteMain);
+        setVal('quoteClosing', saved.quoteClosing);
+        setVal('rsvpContact', saved.rsvpContact);
+        setVal('rsvpWhatsapp', saved.rsvpWhatsapp || (saved.phone ? '+' + saved.phone : ''));
+        setVal('rsvpDeadline', saved.rsvpDeadline);
+        setVal('rsvpEmail', saved.rsvpEmail);
+        setVal('themeColor', saved.themeColor);
+        setVal('musicToggle', saved.musicToggle);
+        if (typeof saved.rsvpEnabled === 'boolean') {
+          document.getElementById('rsvpEnabled').checked = saved.rsvpEnabled;
+        }
+        if (Array.isArray(saved.functions) && saved.functions.length) {
+          functionsData = saved.functions.map((f) => ({
+            name: String((f && f[0]) || ''),
+            date: String((f && f[1]) || ''),
+            time: String((f && f[2]) || ''),
+            venue: String((f && f[3]) || '')
+          }));
+        }
+        if (Array.isArray(saved.photos) && saved.photos.length) {
+          uploadedPhotos = saved.photos.filter((x) => typeof x === 'string' && /^(data:image\/|https?:\/\/|[a-zA-Z0-9/_.-]+$)/.test(x));
+          renderGalleryThumbs();
+        }
+      }
+
+      const panels = document.querySelectorAll('.step-panel');
+      const tabs = document.querySelectorAll('.step-tab');
+      const counter = document.getElementById('stepCounter');
+      const prevBtn = document.getElementById('prevStepBtn');
+      const nextBtn = document.getElementById('nextStepBtn');
+
+      function showStep(step) {
+        currentStep = Math.max(1, Math.min(totalSteps, step));
+        panels.forEach((p) => { p.hidden = Number(p.dataset.panel) !== currentStep; });
+        tabs.forEach((t) => {
+          const active = Number(t.dataset.step) === currentStep;
+          t.classList.toggle('bg-primary', active);
+          t.classList.toggle('text-on-primary', active);
+          t.classList.toggle('bg-surface-container-lowest', !active);
+          t.classList.toggle('text-on-surface-variant', !active);
+          t.classList.toggle('border', !active);
+          t.classList.toggle('border-outline-variant', !active);
+        });
+        counter.textContent = 'Step ' + currentStep + ' of ' + totalSteps;
+        prevBtn.disabled = currentStep === 1;
+        nextBtn.hidden = currentStep === totalSteps;
+      }
+
+      tabs.forEach((t) => t.addEventListener('click', () => showStep(Number(t.dataset.step))));
+      prevBtn.addEventListener('click', () => showStep(currentStep - 1));
+      nextBtn.addEventListener('click', () => showStep(currentStep + 1));
+
+      function renderGalleryThumbs() {
+        const thumbs = document.getElementById('galleryThumbs');
+        if (!thumbs || !uploadedPhotos.length) return;
+        thumbs.innerHTML = '';
+        uploadedPhotos.forEach((src, i) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'relative aspect-square rounded-sm overflow-hidden border border-outline-variant';
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = 'Moment ' + (i + 1);
+          img.className = 'w-full h-full object-cover';
+          wrap.appendChild(img);
+          thumbs.appendChild(wrap);
+        });
+      }
+
+      function renderFunctions() {
+        const list = document.getElementById('functionsList');
+        list.innerHTML = '';
+
+        functionsData.forEach((fn, idx) => {
+          const row = document.createElement('div');
+          row.className = 'bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm';
+          row.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <input type="text" value="${escAttr(fn.name)}" data-idx="${idx}" data-field="name" class="fn-input rounded-sm border border-outline bg-background px-2.5 py-1.5 font-body text-body-md" placeholder="Function Name">
+              <input type="text" value="${escAttr(fn.date)}" data-idx="${idx}" data-field="date" class="fn-input rounded-sm border border-outline bg-background px-2.5 py-1.5 font-body text-body-md" placeholder="Date">
+              <input type="text" value="${escAttr(fn.time)}" data-idx="${idx}" data-field="time" class="fn-input rounded-sm border border-outline bg-background px-2.5 py-1.5 font-body text-body-md" placeholder="Time">
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <input type="text" value="${escAttr(fn.venue)}" data-idx="${idx}" data-field="venue" class="fn-input flex-1 rounded-sm border border-outline bg-background px-2.5 py-1.5 font-body text-body-md" placeholder="Venue">
+              <button type="button" data-del="${idx}" class="fn-del font-label text-label-sm text-error px-2 py-1">Delete</button>
+            </div>`;
+          list.appendChild(row);
+        });
+
+        list.querySelectorAll('.fn-input').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            functionsData[Number(inp.dataset.idx)][inp.dataset.field] = inp.value;
+            renderFunctionsPreviewOnly();
+            persistWeddingData('Draft', false);
+          });
+        });
+        list.querySelectorAll('.fn-del').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            functionsData.splice(Number(btn.dataset.del), 1);
+            renderFunctions();
+            persistWeddingData('Draft', false);
+          });
+        });
+
+        renderFunctionsPreviewOnly();
+      }
+
+      function renderFunctionsPreviewOnly() {
+        const pvEvents = document.getElementById('pvEvents');
+        pvEvents.innerHTML = '';
+        functionsData.forEach((fn) => {
+          const pv = document.createElement('div');
+          pv.className = 'bg-surface-container-lowest border border-outline-variant rounded-sm px-3 py-2 flex justify-between items-baseline gap-2';
+          const titleEl = document.createElement('span');
+          titleEl.className = 'font-title text-label-lg text-on-surface';
+          titleEl.textContent = fn.name || 'Function';
+          const timeEl = document.createElement('span');
+          timeEl.className = 'font-label text-label-sm text-primary text-right';
+          timeEl.textContent = [fn.date, fn.time].filter(Boolean).join(' · ');
+          pv.appendChild(titleEl);
+          pv.appendChild(timeEl);
+          pvEvents.appendChild(pv);
+        });
+      }
+
+      document.getElementById('addFnBtn').addEventListener('click', () => {
+        if (functionsData.length >= 9) {
+          showToast('Templates support up to 9 functions', true);
+          return;
+        }
+        functionsData.push({ name: 'New Celebration', date: '27 Feb 2027', time: '6:00 PM', venue: 'Main Lawn' });
+        renderFunctions();
+        persistWeddingData('Draft', false);
+      });
+
+      function syncPreview() {
+        const g = document.getElementById('groomNick').value.trim() || document.getElementById('groomName').value.trim() || 'Groom';
+        const b = document.getElementById('brideNick').value.trim() || document.getElementById('brideName').value.trim() || 'Bride';
+        const gFull = document.getElementById('groomName').value.trim() || g;
+        const bFull = document.getElementById('brideName').value.trim() || b;
+        const dateVal = document.getElementById('weddingDate').value;
+        const parsedDate = dateVal ? new Date(dateVal + 'T12:00:00') : null;
+        const formattedDate = (parsedDate && !isNaN(parsedDate))
+          ? parsedDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+          : 'Date TBA';
+
+        document.getElementById('pvCouple').textContent = g + ' & ' + b;
+        document.getElementById('summaryCouple').textContent = g + ' & ' + b;
+        const slug = (g + '-' + b).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'our-wedding';
+        const pubUrl = 'https://weddingstories.in/w/' + slug;
+        document.getElementById('summarySlug').textContent = 'weddingstories.in/w/' + slug;
+        document.getElementById('publishedUrlText').textContent = pubUrl;
+        const waBtn = document.getElementById('waShareBtn');
+        if (waBtn) {
+          waBtn.href = 'https://wa.me/?text=' + encodeURIComponent('We invite you to the wedding of ' + g + ' & ' + b + '! ' + pubUrl);
+        }
+        document.getElementById('pvDate').textContent = formattedDate;
+        document.getElementById('pvVenue').textContent = [document.getElementById('venueName').value.trim(), document.getElementById('venueCity').value.trim()].filter(Boolean).join(' · ');
+        document.getElementById('pvWelcome').textContent = document.getElementById('quoteWelcome').value;
+        document.getElementById('pvQuote').textContent = document.getElementById('quoteMain').value;
+
+        const gParents = [document.getElementById('groomFather').value.trim(), document.getElementById('groomMother').value.trim()].filter(Boolean).join(' & ');
+        const bParents = [document.getElementById('brideFather').value.trim(), document.getElementById('brideMother').value.trim()].filter(Boolean).join(' & ');
+        const fmt = document.getElementById('familyFormat').value;
+        if (fmt === 'together') {
+          document.getElementById('pvGroomParents').textContent = gParents ? (gFull + ' · With blessings of ' + gParents) : gFull;
+          document.getElementById('pvBrideParents').textContent = bParents ? (bFull + ' · With blessings of ' + bParents) : bFull;
+        } else {
+          document.getElementById('pvGroomParents').textContent = gParents ? (gFull + ' · Son of ' + gParents) : gFull;
+          document.getElementById('pvBrideParents').textContent = bParents ? (bFull + ' · Daughter of ' + bParents) : bFull;
+        }
+      }
+
+      document.querySelectorAll('.live-input').forEach((el) => {
+        el.addEventListener('input', () => {
+          syncPreview();
+          persistWeddingData('Draft', false);
+        });
+        el.addEventListener('change', () => {
+          syncPreview();
+          persistWeddingData('Draft', false);
+        });
+      });
+
+      const bindPortrait = (inputId, imgId) => {
+        const inp = document.getElementById(inputId);
+        const img = document.getElementById(imgId);
+        if (!inp || !img) return;
+        inp.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            img.src = await compressImage(file);
+            showToast('Portrait updated');
+          } catch (_) {
+            showToast('Could not load selected image', true);
+          }
+        });
+      };
+      bindPortrait('groomPhotoUpload', 'groomPhotoPreview');
+      bindPortrait('bridePhotoUpload', 'bridePhotoPreview');
+
+      const galleryUpload = document.getElementById('galleryUpload');
+      if (galleryUpload) {
+        galleryUpload.addEventListener('change', async (e) => {
+          const files = [...(e.target.files || [])];
+          const statusEl = document.getElementById('galleryStatus');
+          if (!files.length) return;
+          if (files.length < 3 || files.length > 9) {
+            if (statusEl) {
+              statusEl.hidden = false;
+              statusEl.textContent = 'Please select between 3 and 9 photos.';
+            }
+            e.target.value = '';
+            return;
+          }
+          try {
+            uploadedPhotos = await Promise.all(files.map(compressImage));
+            renderGalleryThumbs();
+            if (statusEl) {
+              statusEl.hidden = false;
+              statusEl.textContent = uploadedPhotos.length + ' photos ready and optimised.';
+            }
+            persistWeddingData('Draft', false);
+            showToast(uploadedPhotos.length + ' photos saved');
+          } catch (_) {
+            showToast('Could not process one or more photos', true);
+          }
+        });
+      }
+
+      document.getElementById('resetQuotesBtn').addEventListener('click', () => {
+        document.getElementById('quoteWelcome').value = 'Shree Ganeshay Namah';
+        document.getElementById('quoteMain').value = 'With the blessings of our elders, we joyfully invite you to celebrate the union of our hearts and families.';
+        document.getElementById('quoteClosing').value = 'Your presence and blessings are the greatest gift.';
+        syncPreview();
+        persistWeddingData('Draft', false);
+      });
+
+      document.getElementById('saveProgressBtn').addEventListener('click', async () => {
+        const saved = persistWeddingData('Draft', true);
+        if (saved) {
+          const openBtn = document.getElementById('openPreviewBtn');
+          if (openBtn) openBtn.href = 'invitation-preview.html?id=' + encodeURIComponent(saved.id);
+          showToast('Saving to cloud…');
+          if (window.WS_DB && window.WS_DB.saveInvitation) {
+            const res = await window.WS_DB.saveInvitation(saved, 'customize.html');
+            showToast(res.ok ? 'Saved to Supabase!' : 'Saved locally (cloud sync pending)', !res.ok);
+          } else {
+            showToast('Saved locally');
+          }
+        }
+      });
+
+      document.getElementById('publishBtn').addEventListener('click', async () => {
+        const saved = persistWeddingData('Published (Demo)', true);
+        if (!saved) return;
+        const openBtn = document.getElementById('openPreviewBtn');
+        if (openBtn) openBtn.href = 'invitation-preview.html?id=' + encodeURIComponent(saved.id);
+        const planBtn = document.getElementById('choosePlanBtn');
+        if (planBtn) planBtn.href = 'pricing.html?tpl=' + encodeURIComponent(activeTpl) + '&id=' + encodeURIComponent(saved.id);
+        document.getElementById('publishedCard').hidden = false;
+        showToast('Publishing to Supabase…');
+        if (window.WS_DB && window.WS_DB.saveInvitation) {
+          const res = await window.WS_DB.saveInvitation(saved, 'customize.html');
+          showToast(res.ok ? 'Saved & published to Supabase!' : 'Saved locally (cloud sync pending)', !res.ok);
+        } else {
+          showToast('Demo published locally');
+        }
+      });
+
+      document.getElementById('copyUrlBtn').addEventListener('click', () => {
+        const btn = document.getElementById('copyUrlBtn');
+        const url = document.getElementById('publishedUrlText').textContent;
+        const markCopied = () => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy Link'; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(markCopied).catch(() => {
+            window.prompt('Copy this URL:', url);
+          });
+        } else {
+          window.prompt('Copy this URL:', url);
+        }
+      });
+
+      const pvModeCard = document.getElementById('pvModeCard');
+      const pvModeReal = document.getElementById('pvModeReal');
+      const pvCardWrap = document.getElementById('pvCardWrap');
+      const pvRealWrap = document.getElementById('pvRealWrap');
+      if (pvModeCard && pvModeReal && pvCardWrap && pvRealWrap) {
+        pvModeCard.addEventListener('click', () => {
+          pvCardWrap.hidden = false;
+          pvRealWrap.hidden = true;
+          pvModeCard.className = 'rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-sm';
+          pvModeReal.className = 'rounded-full text-on-surface-variant px-2.5 py-1 font-label text-label-sm';
+        });
+        pvModeReal.addEventListener('click', () => {
+          persistWeddingData('Draft', false);
+          pvCardWrap.hidden = true;
+          pvRealWrap.hidden = false;
+          pvModeReal.className = 'rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-sm';
+          pvModeCard.className = 'rounded-full text-on-surface-variant px-2.5 py-1 font-label text-label-sm';
+          reloadRealIframe();
+        });
+      }
+
+      applyTemplateInfo();
+      hydrateFromStorage();
+      renderFunctions();
+      syncPreview();
+      showStep(1);
+    })();
+  </script>
+
+
+</body></html>

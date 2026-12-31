@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Template Preview — Your Invites</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B2438',
+        'on-primary': '#FFFFFF',
+        'secondary': '#D6B477',
+        'on-secondary': '#271900',
+        'background': '#FFFDF9',
+        'on-background': '#282321',
+        'surface': '#F8F3ED',
+        'on-surface': '#282321',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-variant': '#665C56',
+        'outline': '#D1C4BC',
+        'outline-variant': '#E6DDD6',
+        'success': '#206B4A',
+        'on-success': '#FFFFFF',
+        'ink-dark': '#24151D',
+      },
+      borderRadius: { 'sm': '6px', 'DEFAULT': '12px', 'md': '16px', 'lg': '20px', 'xl': '28px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px' },
+      fontFamily: {
+        'headline': ['"Playfair"', 'serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Live Preview Control Bar -->
+    <header class="sticky top-0 z-30 bg-background border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-3 min-h-[5rem] flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="index.html#templates" class="inline-flex items-center gap-gutter-xs rounded-full border border-outline bg-surface-container-lowest text-on-surface px-gutter-md py-2 font-label text-label-sm whitespace-nowrap hover:bg-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>All Templates</span>
+          </a>
+          <div class="hidden md:flex items-center gap-gutter-sm">
+            <span id="headerTplTitle" class="font-title text-title-md text-on-surface">Royal Purple Luxe</span>
+            <span id="headerTplTier" class="rounded-full bg-success text-on-success px-2.5 py-0.5 font-label text-label-sm">Free</span>
+          </div>
+        </div>
+
+        <!-- Device Mode Switcher -->
+        <div class="hidden sm:flex items-center gap-gutter-xs bg-surface border border-outline-variant rounded-full p-1" role="group" aria-label="Preview viewport mode">
+          <button type="button" data-mode="mobile" class="mode-btn inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-md py-1.5 font-label text-label-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+            <span>Mobile</span>
+          </button>
+          <button type="button" data-mode="desktop" class="mode-btn inline-flex items-center gap-gutter-xs rounded-full text-on-surface-variant px-gutter-md py-1.5 font-label text-label-sm hover:text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">laptop</span>
+            <span>Tablet / Wide</span>
+          </button>
+          <button type="button" data-mode="fullscreen" class="mode-btn inline-flex items-center gap-gutter-xs rounded-full text-on-surface-variant px-gutter-md py-1.5 font-label text-label-sm hover:text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fullscreen</span>
+            <span>Full Width</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a id="openDirectLink" href="templates/royal-purple/index.html" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1 rounded-full border border-outline bg-surface-container-lowest text-on-surface px-gutter-md py-2 font-label text-label-sm whitespace-nowrap hover:bg-surface">
+            <span>Open Direct ↗</span>
+          </a>
+          <a id="useTemplateCta" href="customize.html?tpl=royal-purple" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-md sm:px-gutter-lg py-2.5 sm:py-3 font-label text-label-lg whitespace-nowrap hover:-translate-y-0.5 transition-transform">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span>Make This Invitation Yours</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Preview Stage -->
+    <main class="flex-1 py-gutter-lg px-gutter-md sm:px-gutter-xl flex flex-col items-center justify-start gap-gutter-md">
+
+      <div class="flex flex-wrap items-center justify-center gap-gutter-sm max-w-6xl">
+        <div class="flex flex-wrap items-center justify-center gap-1 bg-surface-container-lowest border border-outline-variant rounded-full p-1">
+          <button type="button" data-tpl="royal-purple" class="tpl-switch-btn rounded-full bg-primary text-on-primary px-3 py-1 font-label text-label-sm">Royal Purple Luxe</button>
+          <button type="button" data-tpl="emerald-green" class="tpl-switch-btn rounded-full text-on-surface-variant px-3 py-1 font-label text-label-sm">Emerald Garden</button>
+          <button type="button" data-tpl="royal-blue" class="tpl-switch-btn rounded-full text-on-surface-variant px-3 py-1 font-label text-label-sm">Royal Blue</button>
+          <button type="button" data-tpl="ivory" class="tpl-switch-btn rounded-full text-on-surface-variant px-3 py-1 font-label text-label-sm">Chandan &amp; Priti</button>
+          <button type="button" data-tpl="south-indian" class="tpl-switch-btn rounded-full text-on-surface-variant px-3 py-1 font-label text-label-sm">Temple Blessings</button>
+          <button type="button" data-tpl="ram-sita" class="tpl-switch-btn rounded-full text-on-surface-variant px-3 py-1 font-label text-label-sm">Ram Sita Vivah</button>
+          <button type="button" data-tpl="radha-krishna-premium" class="tpl-switch-btn rounded-full text-on-surface-variant px-3 py-1 font-label text-label-sm">Radha Krishna</button>
+          <button type="button" data-tpl="purple" class="tpl-switch-btn rounded-full text-on-surface-variant px-3 py-1 font-label text-label-sm">Purple Velvet</button>
+          <button type="button" data-tpl="burgundy-royal" class="tpl-switch-btn rounded-full text-on-surface-variant px-3 py-1 font-label text-label-sm">Burgundy Royal</button>
+          <button type="button" data-tpl="south-indian-scroll" class="tpl-switch-btn rounded-full text-on-surface-variant px-3 py-1 font-label text-label-sm">South Indian Scroll</button>
+        </div>
+      </div>
+
+      <!-- Interactive Invitation Frame -->
+      <div id="previewFrame" class="w-full max-w-sm bg-ink-dark rounded-xl p-2.5 shadow-xl border border-outline transition-all">
+        <div class="bg-background rounded-lg overflow-hidden border border-outline-variant">
+          <iframe id="liveTplFrame" title="Live Wedding Template" class="w-full h-[760px] bg-background border-0"></iframe>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const frame = document.getElementById('previewFrame');
+      const iframe = document.getElementById('liveTplFrame');
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      const tplBtns = document.querySelectorAll('.tpl-switch-btn');
+      const headerTitle = document.getElementById('headerTplTitle');
+      const headerTier = document.getElementById('headerTplTier');
+      const useCta = document.getElementById('useTemplateCta');
+      const directLink = document.getElementById('openDirectLink');
+
+      const TPL_META = {
+        'royal-purple': { title: 'Royal Purple Luxe', tier: 'Free' },
+        'emerald-green': { title: 'Emerald Garden', tier: 'Free' },
+        'royal-blue': { title: 'Royal Blue Heritage', tier: 'Premium' },
+        'ivory': { title: 'Chandan & Priti Floral', tier: 'Premium' },
+        'south-indian': { title: 'Temple Blessings', tier: 'Free' },
+        'ram-sita': { title: 'Ram Sita Vivah', tier: 'Premium' },
+        'radha-krishna-premium': { title: 'Radha Krishna Premium', tier: 'Premium' },
+        'purple': { title: 'Purple Velvet Luxe', tier: 'Free' },
+        'burgundy-royal': { title: 'Burgundy Royal', tier: 'Premium' },
+        'south-indian-scroll': { title: 'South Indian Scroll', tier: 'Premium' }
+      };
+
+      function setTemplate(slug) {
+        const valid = TPL_META[slug] ? slug : 'royal-purple';
+        const meta = TPL_META[valid];
+        const tplUrl = 'templates/' + valid + '/index.html';
+        if (iframe) iframe.src = tplUrl;
+        if (directLink) directLink.href = tplUrl;
+        if (headerTitle) headerTitle.textContent = meta.title;
+        document.title = 'Live Preview · ' + meta.title + ' — Your Invites';
+        if (headerTier) {
+          headerTier.textContent = meta.tier;
+          headerTier.className = meta.tier === 'Free'
+            ? 'rounded-full bg-success text-on-success px-2.5 py-0.5 font-label text-label-sm'
+            : 'rounded-full bg-secondary text-on-secondary px-2.5 py-0.5 font-label text-label-sm';
+        }
+        if (useCta) useCta.href = 'customize.html?tpl=' + encodeURIComponent(valid);
+        tplBtns.forEach((b) => {
+          const active = b.dataset.tpl === valid;
+          b.classList.toggle('bg-primary', active);
+          b.classList.toggle('text-on-primary', active);
+          b.classList.toggle('text-on-surface-variant', !active);
+        });
+      }
+
+      tplBtns.forEach((btn) => btn.addEventListener('click', () => setTemplate(btn.dataset.tpl)));
+
+      const initialTpl = new URLSearchParams(window.location.search).get('tpl');
+      setTemplate(initialTpl && TPL_META[initialTpl] ? initialTpl : 'royal-purple');
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          modeBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('text-on-surface-variant', !active);
+          });
+          frame.classList.remove('max-w-sm', 'max-w-4xl', 'max-w-7xl');
+          if (mode === 'mobile') frame.classList.add('max-w-sm');
+          if (mode === 'desktop') frame.classList.add('max-w-4xl');
+          if (mode === 'fullscreen') frame.classList.add('max-w-7xl');
+        });
+      });
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aarav &amp; Meera — Mobile Wedding Invitation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B2438',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFECED',
+        'on-primary-container': '#66041F',
+        'secondary': '#D6B477',
+        'on-secondary': '#271900',
+        'secondary-container': '#FFEFD7',
+        'on-secondary-container': '#412D00',
+        'background': '#FFFDF9',
+        'on-background': '#282321',
+        'surface': '#F8F3ED',
+        'on-surface': '#282321',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EEE0D7',
+        'on-surface-variant': '#665C56',
+        'muted-text': '#81766F',
+        'outline': '#D1C4BC',
+        'outline-variant': '#E6DDD6',
+        'success': '#206B4A',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'ink-dark': '#24151D',
+        'on-ink-dark': '#FFFDF9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'script': ['"Great Vibes"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'script-lg': ['40px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+        'script-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'card-hover': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Playfair:ital,opsz,wght@0,5..1200,400..700;1,5..1200,400..600&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Hero -->
+    <header class="relative min-h-[540px] flex flex-col items-center justify-center text-center bg-ink-dark text-on-ink-dark px-gutter-md py-gutter-xl">
+      <img src="images/image_1.png" alt="Aarav and Meera Royal Wedding" class="absolute inset-0 w-full h-full object-cover opacity-45">
+      <div class="absolute inset-0 bg-ink-dark/70" aria-hidden="true"></div>
+
+      <div class="relative z-10 flex flex-col items-center gap-gutter-sm">
+        <span class="font-label text-label-sm uppercase tracking-widest text-secondary">|| Shree Ganeshay Namah ||</span>
+        <p class="font-body text-body-md text-on-ink-dark">Joyfully invite you to the wedding of</p>
+        <h1 class="font-script text-script-lg-mobile text-on-ink-dark">Aarav &amp; Meera</h1>
+        <p class="font-headline text-title-lg text-secondary">27 February 2027 · Udaipur</p>
+        <p class="font-body text-body-md text-on-ink-dark">The Oberoi Udaivilas, Rajasthan</p>
+
+        <!-- Compact Countdown -->
+        <div class="grid grid-cols-4 gap-gutter-xs w-full pt-gutter-sm">
+          <div class="bg-ink-dark/80 border border-secondary/40 rounded-sm py-2 px-1">
+            <p class="font-headline text-title-lg text-secondary tabular-nums">426</p>
+            <span class="font-label text-label-sm text-on-ink-dark">Days</span>
+          </div>
+          <div class="bg-ink-dark/80 border border-secondary/40 rounded-sm py-2 px-1">
+            <p class="font-headline text-title-lg text-secondary tabular-nums">14</p>
+            <span class="font-label text-label-sm text-on-ink-dark">Hrs</span>
+          </div>
+          <div class="bg-ink-dark/80 border border-secondary/40 rounded-sm py-2 px-1">
+            <p class="font-headline text-title-lg text-secondary tabular-nums">38</p>
+            <span class="font-label text-label-sm text-on-ink-dark">Mins</span>
+          </div>
+          <div class="bg-ink-dark/80 border border-secondary/40 rounded-sm py-2 px-1">
+            <p class="font-headline text-title-lg text-secondary tabular-nums">22</p>
+            <span class="font-label text-label-sm text-on-ink-dark">Secs</span>
+          </div>
+        </div>
+
+        <a href="#m-rsvp" class="mt-gutter-sm rounded-full bg-secondary text-on-secondary px-gutter-lg py-2.5 font-label text-label-lg">RSVP Now</a>
+      </div>
+    </header>
+
+    <!-- Family Blessings -->
+    <section class="px-gutter-md py-gutter-xl text-center flex flex-col gap-gutter-md">
+      <span class="font-label text-label-sm uppercase tracking-widest text-primary">With Family Blessings</span>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-title-lg text-on-surface">Aarav Sharma</h2>
+        <p class="font-body text-body-md text-on-surface-variant">Son of Shri Rajesh &amp; Smt. Sunita Sharma</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-title-lg text-on-surface">Meera Kapoor</h2>
+        <p class="font-body text-body-md text-on-surface-variant">Daughter of Shri Vikram &amp; Smt. Anjali Kapoor</p>
+      </div>
+    </section>
+
+    <!-- Story Card -->
+    <section class="bg-surface border-y border-outline-variant px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <img src="images/image_2.png" alt="Aarav and Meera" class="w-full h-64 object-cover rounded-lg border border-outline-variant">
+      <span class="font-label text-label-sm uppercase tracking-widest text-primary">Our Story</span>
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface">From First Coffee to Forever</h2>
+      <p class="font-body text-body-md text-on-surface-variant">Four years of shared adventures led us to Udaipur, where we begin our forever surrounded by the people we love most.</p>
+    </section>
+
+    <!-- Wedding Functions -->
+    <section class="px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface text-center">Wedding Functions</h2>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-primary">26 Feb 2027 · 10:00 AM</span>
+        <h3 class="font-title text-title-md text-on-surface">Ganesh Pujan</h3>
+        <p class="font-body text-body-md text-on-surface-variant">Courtyard Pavilion · Traditional Yellow</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-primary">26 Feb 2027 · 2:00 PM</span>
+        <h3 class="font-title text-title-md text-on-surface">Haldi &amp; Mehendi</h3>
+        <p class="font-body text-body-md text-on-surface-variant">Lakeside Lawns · Floral Greens</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-primary">26 Feb 2027 · 7:30 PM</span>
+        <h3 class="font-title text-title-md text-on-surface">Sangeet Night</h3>
+        <p class="font-body text-body-md text-on-surface-variant">Chandra Mahal · Indo-Western Glam</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-primary">27 Feb 2027 · 5:00 PM</span>
+        <h3 class="font-title text-title-md text-on-surface">Baraat, Phere &amp; Reception</h3>
+        <p class="font-body text-body-md text-on-surface-variant">Royal Courtyard · Royal Ethnic</p>
+      </div>
+    </section>
+
+    <!-- Mobile RSVP -->
+    <section id="m-rsvp" class="bg-surface border-t border-outline-variant px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface text-center">RSVP Now</h2>
+      <form id="mRsvpForm" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <input type="text" required placeholder="Your Full Name" class="rounded-sm border-outline bg-background text-on-background font-body text-body-md px-3 py-2.5">
+        <select class="rounded-sm border-outline bg-background text-on-background font-body text-body-md px-3 py-2.5">
+          <option>Joyfully Attending</option>
+          <option>Maybe</option>
+          <option>Unable to Attend</option>
+        </select>
+        <input type="number" min="1" max="10" value="2" placeholder="Guests" class="rounded-sm border-outline bg-background text-on-background font-body text-body-md px-3 py-2.5">
+        <button type="submit" class="w-full rounded-full bg-primary text-on-primary py-3 font-label text-label-lg">Confirm RSVP</button>
+      </form>
+      <div id="mRsvpDone" class="bg-surface-container-lowest border border-success rounded-md p-gutter-md text-center" hidden>
+        <span class="font-title text-title-md text-success">RSVP Confirmed! See you in Udaipur.</span>
+      </div>
+    </section>
+
+    <footer class="bg-background border-t border-outline-variant py-gutter-md text-center">
+      <p class="font-label text-label-sm text-on-surface-variant">Crafted with <a href="../homepage-mobile/HomepageMobile.html" class="text-primary underline">WeddingStories</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      document.getElementById('mRsvpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('mRsvpDone').hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

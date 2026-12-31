@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Invites · Dynamic Invitation Builder</title><link rel="icon" type="image/png" href="images/logo.png">
+<style>
+:root{--wine:#571b32;--gold:#c7a15a;--cream:#fbf7f0;--ink:#34252b}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px system-ui}
+header{background:linear-gradient(120deg,#351322,var(--wine));color:#fff;padding:22px 5vw;display:flex;justify-content:space-between;align-items:center}
+header b{font-family:Georgia;font-size:24px;letter-spacing:.5px}header span{color:#ead6b0;font-size:12px}
+main{max-width:1180px;margin:26px auto;padding:0 16px;display:grid;grid-template-columns:minmax(300px,430px) 1fr;gap:22px}
+.panel{background:white;border:1px solid #eadfda;border-radius:18px;padding:20px;box-shadow:0 8px 28px #32101a0b}
+h2{font:22px Georgia;color:var(--wine);margin:0 0 14px}.hint{font-size:12px;color:#786a6d;margin:-5px 0 16px}
+label{display:block;font-size:12px;font-weight:700;color:#6c555d;margin:12px 0 5px}
+input,textarea{width:100%;padding:11px;border:1px solid #ded2d0;border-radius:9px;font:inherit;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.event{border:1px solid #eee2df;border-radius:12px;padding:12px;margin:10px 0}
+button{border:0;border-radius:999px;padding:11px 16px;background:var(--wine);color:white;font-weight:700;cursor:pointer}
+button.alt{background:#f2e9e6;color:var(--wine)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.preview-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+iframe{width:min(100%,420px);height:689px;border:1px solid #e7d9d5;border-radius:16px;background:#fff;display:block;margin:auto}
+small{color:#86777a}.photo-list{display:flex;gap:8px;flex-wrap:wrap}.photo-list img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+@media(max-width:800px){main{grid-template-columns:1fr}iframe{height:618px;width:100%}header{padding:18px}}
+</style></head><body>
+<header><a href="index.html" style="display:flex;align-items:center;text-decoration:none"><img src="images/logo.png" alt="Your Invites" style="height:46px;width:auto;display:block;border-radius:8px;background:#fffaf5;padding:4px 10px"></a><span style="display:flex;gap:14px;align-items:center"><a href="index.html" style="color:#ead6b0;text-decoration:none">← Templates</a><a href="admin.html" style="color:#ead6b0;text-decoration:none">Admin demo</a></span></header>
+<main>
+<section class="panel">
+<h2>Make your invitation</h2><p class="hint">Royal Purple template · Changes appear in the live preview.</p>
+<div class="event" style="background:#fff8f1;border-color:#d9bd91">
+<strong style="color:#571b32">New template added · Radha Krishna Premium</strong>
+<p class="hint" style="margin:6px 0 10px">Traditional Hindi invitation with Ganesh invocation, diya curtain reveal, rituals, venue, calendar and RSVP.</p>
+<a href="templates/radha-krishna-premium/index.html" target="_blank" style="display:inline-block;text-decoration:none;background:#571b32;color:white;padding:10px 16px;border-radius:999px;font-weight:700">Preview Radha Krishna template ↗</a>
+</div>
+<form id="f">
+<div class="row"><div><label>Groom name</label><input id="groom" value="Rahul" required></div><div><label>Bride name</label><input id="bride" value="Pallavi" required></div></div>
+<div class="row"><div><label>Groom full name</label><input id="groomFull" value="Rahul Pachore"></div><div><label>Bride full name</label><input id="brideFull" value="Pallavi Bhalse"></div></div>
+<label>Groom&#39;s parents</label><input id="groomParents" value="Son of Nanakram &amp; Sita Pachore">
+<label>Bride&#39;s parents</label><input id="brideParents" value="Daughter of Swaminath &amp; Kanti Bhalse">
+<div class="row"><div><label>Wedding date</label><input id="weddingDate" type="date" value="2027-02-27"></div><div><label>City</label><input id="city" value="Indore"></div></div>
+<div class="row"><div><label>Venue</label><input id="venue" value="Maa Savitri Garden"></div><div><label>Venue address</label><input id="address" value="MR 10, Heera Nagar, Indore, MP"></div></div>
+<label>WhatsApp phone (country code + number)</label><input id="phone" value="919243622108">
+<label>Wedding functions</label><p class="hint">Add or remove functions; the original theme supports up to nine function panels.</p>
+<div id="events"></div><div class="actions"><button type="button" class="alt" id="addEvent">+ Add function</button></div>
+<label>Our Moments photos (3–9)</label><input id="photos" type="file" accept="image/*" multiple>
+<div class="photo-list" id="photoList"></div><small>Demo photo uploads are kept in this browser. For production we will connect cloud storage.</small>
+<div class="actions"><button type="submit">Update live invitation</button><button type="button" class="alt" id="reset">Reset sample</button></div>
+</form>
+</section>
+<section class="panel">
+<div class="preview-head"><div><h2>Live preview</h2><small>Open the invitation inside the phone-shaped preview.</small></div><button class="alt" id="openNew">Open separately ↗</button></div>
+<iframe id="preview" src="templates/purple/index.html?custom=1" title="Live wedding invitation preview"></iframe>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let photoData=[];
+const initial=[
+["Ganesh Pujan","26 February 2027","11:00 AM"],["Mata Pujan","26 February 2027","2:00 PM"],
+["Mehendi","26 February 2027","5:00 PM"],["Haldi","27 February 2027","11:00 AM"],
+["Mandap","27 February 2027","1:00 PM"],["Mamera","27 February 2027","3:00 PM"],
+["Baraat","27 February 2027","5:00 PM"],["Reception","27 February 2027","7:00 PM"],
+["Phere","27 February 2027","11:00 PM"]];
+function addEvent(v=["New function","",""]){
+ const wrap=document.createElement("div");wrap.className="event";
+ wrap.innerHTML='<div class="row"><div><label>Function name</label><input class="en"></div><div><label>Date</label><input class="ed"></div></div><div class="row"><div><label>Time</label><input class="et"></div><div style="display:flex;align-items:end"><button type="button" class="alt rm">Remove</button></div></div>';
+ wrap.querySelector(".en").value=v[0];wrap.querySelector(".ed").value=v[1];wrap.querySelector(".et").value=v[2];
+ wrap.querySelector(".rm").onclick=()=>wrap.remove();$("events").append(wrap);
+}
+initial.forEach(addEvent);
+$("addEvent").onclick=()=>{if($("events").children.length>=9)return alert("This template supports up to 9 functions.");addEvent()};
+function compress(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),sc=Math.min(1,1200/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(f)})}
+$("photos").onchange=async e=>{
+ const files=[...e.target.files]; if(files.length<3||files.length>9){alert("Please select between 3 and 9 photos.");e.target.value="";photoData=[];$("photoList").innerHTML="";return}
+ try{photoData=await Promise.all(files.map(compress));$("photoList").innerHTML=photoData.map(x=>'<img src="'+x+'" alt="Selected photo">').join("")}
+ catch(_){photoData=[];e.target.value="";alert("Could not read one of the selected images.")}
+};
+function hydrate(){
+ try{
+  const s=JSON.parse(localStorage.getItem("ws_wedding_data")||"null");
+  if(!s||typeof s!=="object")return;
+  [["groom","groom"],["bride","bride"],["groomFull","groomFull"],["brideFull","brideFull"],["groomParents","groomParents"],["brideParents","brideParents"],["weddingDate","weddingDate"],["city","city"],["venue","venue"],["address","address"],["phone","phone"]].forEach(([id,k])=>{if(typeof s[k]==="string"&&s[k])$(id).value=s[k]});
+  if(Array.isArray(s.functions)&&s.functions.length){$("events").innerHTML="";s.functions.slice(0,9).forEach(f=>addEvent([f[0]||"",f[1]||"",f[2]||""]))}
+  if(Array.isArray(s.photos)&&s.photos.length){photoData=s.photos.filter(x=>typeof x==="string"&&/^(data:image\/|assets\/|photos\/|https?:\/\/)/.test(x));$("photoList").innerHTML=photoData.map(x=>'<img src="'+x+'" alt="Saved photo">').join("")}
+ }catch(_){}
+}
+function collect(){
+ const val=id=>$(id).value.trim();
+ const d=val("weddingDate");
+ return {template:"purple",groom:val("groom"),bride:val("bride"),groomFull:val("groomFull"),brideFull:val("brideFull"),
+ groomParents:val("groomParents"),brideParents:val("brideParents"),weddingDate:d,
+ city:val("city"),venue:val("venue"),address:val("address"),phone:val("phone").replace(/\D+/g,""),
+ countdownTo:d?d+"T19:00:00+05:30":"",
+ functions:[...$("events").querySelectorAll(".event")].map(x=>[x.querySelector(".en").value.trim(),x.querySelector(".ed").value.trim(),x.querySelector(".et").value.trim()]).filter(x=>x[0]),
+ photos:photoData.length?photoData:["assets/moments.webp","assets/f1.webp","assets/f2.webp"]};
+}
+function reloadPreview(){
+ const fr=$("preview");
+ try{fr.contentWindow.location.reload()}catch(_){fr.src="templates/purple/index.html?custom=1&t="+Date.now()}
+}
+function update(){
+ try{localStorage.setItem("ws_wedding_data",JSON.stringify(collect()));reloadPreview()}
+ catch(_){alert("Browser storage is full. Please upload fewer or smaller photos.")}
+}
+hydrate();
+$("f").onsubmit=async e=>{e.preventDefault();update();if(window.WS_DB&&window.WS_DB.saveInvitation){try{const res=await window.WS_DB.saveInvitation(collect(),'studio.html');if(res&&res.ok)alert('Updated live preview & saved to Supabase!')}catch(_){}}};
+$("openNew").onclick=()=>window.open("templates/purple/index.html?custom=1","_blank");
+$("reset").onclick=()=>{localStorage.removeItem("ws_wedding_data");location.reload()};
+</script></body></html>

@@ -1,0 +1,8 @@
+WeddingStories integrated deployment package
+
+- The original Stitch marketplace homepage is preserved at /index.html.
+- All 10 supplied template ZIPs are included under /templates/<template-id>/.
+- Live Preview links open the corresponding original template index.html.
+- Make Your Own links open /customize.html?tpl=<template-id>, which loads the same selected original design in the preview frame.
+
+Note: this package wires original template previews and selected-template routing. A full field-to-template editor (names, dates, functions, photos) is a separate integration step and is not represented as complete here.

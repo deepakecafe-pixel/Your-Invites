@@ -1,0 +1,28 @@
+WEDDINGSTORIES — FRONTEND PACKAGE
+
+This is the frontend-only build. It preserves the Stitch marketplace homepage and includes the ten original template folders and the supporting UI pages.
+
+Included pages:
+- /index.html — homepage and template marketplace
+- /customize.html — template customization entry
+- /create.html — invitation creation wizard
+- /studio.html — invitation studio
+- /invitation-preview.html — invitation preview
+- /admin.html — admin UI preview
+- /templates/<template-slug>/index.html — original template previews
+
+Important frontend-only limitations:
+- This build does not provide secure customer accounts or server-side data storage.
+- Form data may be stored in browser localStorage in the demo. It is not shared between devices and must not be used for production customer records.
+- Payments, Razorpay verification, cloud photo uploads, customer subdomains, admin authorization and automatic expiry are not connected yet. These will be implemented in the backend phase.
+- Do not collect real payment or sensitive customer information using this frontend-only build.
+
+Cloudflare Pages upload (no Node.js required):
+1. Download and extract this ZIP on your computer.
+2. Open Cloudflare Dashboard → Workers & Pages → Pages → weddingstories.
+3. Choose Create deployment / Upload assets (the wording may vary).
+4. Upload the extracted project folder contents, not the ZIP file itself. The root must contain index.html, customize.html and templates/.
+5. Deploy to the production branch only after checking the preview.
+6. Open https://weddingstories-2pl.pages.dev and test the homepage, Customize, Create, Studio, Admin and all template previews.
+
+Do not upload only the index.html file. Upload the entire folder so the template assets and routes are included.

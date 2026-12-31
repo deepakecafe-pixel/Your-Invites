@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing &amp; Razorpay Checkout — Your Invites</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B2438',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFECED',
+        'on-primary-container': '#66041F',
+        'secondary': '#D6B477',
+        'on-secondary': '#271900',
+        'secondary-container': '#FFEFD7',
+        'on-secondary-container': '#412D00',
+        'background': '#FFFDF9',
+        'on-background': '#282321',
+        'surface': '#F8F3ED',
+        'on-surface': '#282321',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EEE0D7',
+        'on-surface-variant': '#665C56',
+        'outline': '#D1C4BC',
+        'outline-variant': '#E6DDD6',
+        'success': '#206B4A',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'ink-dark': '#24151D',
+        'on-ink-dark': '#FFFDF9',
+      },
+      borderRadius: { 'sm': '6px', 'DEFAULT': '12px', 'md': '16px', 'lg': '20px', 'xl': '28px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '64px', 'page-margin': '24px' },
+      fontFamily: {
+        'display': ['"Playfair"', 'serif'],
+        'headline': ['"Playfair"', 'serif'],
+        'script': ['"Great Vibes"', 'cursive'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'script-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Playfair:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="index.html" class="flex items-center shrink-0">
+          <img src="images/logo.png" alt="Your Invites — Digital Wedding Invitations" class="h-14 w-auto object-contain">
+        </a>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a id="backWizardLink" href="customize.html" class="rounded-full border border-outline bg-surface-container-lowest text-on-surface px-gutter-md py-2 font-label text-label-sm">Back to Builder</a>
+          <a href="dashboard.html" class="rounded-full bg-surface-container text-on-surface px-gutter-md py-2 font-label text-label-sm">Dashboard</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Heading -->
+      <div class="text-center max-w-2xl mx-auto flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm uppercase tracking-widest text-primary">Simple One-Time Pricing · INR (₹)</span>
+        <h1 class="font-headline text-headline-lg text-on-surface">Choose Your Wedding Website Plan</h1>
+        <p class="font-body text-body-lg text-on-surface-variant">Start free or unlock premium templates starting at <strong>₹999</strong>. Select your website validity: <strong>90 days</strong>, <strong>365 days</strong>, or <strong>Forever</strong>.</p>
+      </div>
+
+      <!-- 3-Tier Plan Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+        <!-- Free -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Starter</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Free Plan</h2>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-gutter-sm">₹0</p>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span><span>Access to 10 free templates</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span><span>Basic customization</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span><span>Generic template previews</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span><span>Free-plan publishing &amp; WhatsApp share</span></li>
+            </ul>
+          </div>
+          <button type="button" data-plan="Free Plan" data-price="0" data-validity="90" data-vlabel="90 days – Free" class="select-plan w-full rounded-full border border-outline bg-surface text-on-surface py-3 font-label text-label-lg">Continue Free</button>
+        </div>
+
+        <!-- Premium (Selected by Default) -->
+        <div class="bg-surface-container-lowest border-2 border-primary rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-lg shadow-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div>
+              <span class="rounded-full bg-primary-container text-on-primary-container px-3 py-0.5 font-label text-label-sm">Most Popular</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-gutter-sm">Premium Invitation</h2>
+              <div class="flex items-baseline gap-gutter-sm mt-gutter-sm">
+                <p id="premiumCardPrice" class="font-headline text-headline-lg text-primary tabular-nums">₹999</p>
+                <span class="font-body text-body-md text-on-surface-variant">onwards</span>
+              </div>
+            </div>
+
+            <!-- Validity Selector -->
+            <div class="bg-surface border border-outline-variant rounded-md p-3 flex flex-col gap-2">
+              <span class="font-label text-label-sm text-on-surface">Select Website Validity</span>
+              <label class="flex items-center justify-between text-sm cursor-pointer">
+                <span><input type="radio" name="validity" value="90" data-price="999" data-label="90 days – Standard" checked class="mr-2 text-primary focus:ring-primary">90 days – Standard</span>
+                <strong class="tabular-nums">₹999</strong>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer">
+                <span><input type="radio" name="validity" value="365" data-price="1499" data-label="365 days – One Year" class="mr-2 text-primary focus:ring-primary">365 days – One Year</span>
+                <strong class="tabular-nums">₹1,499</strong>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer">
+                <span><input type="radio" name="validity" value="forever" data-price="2499" data-label="Forever – Lifetime" class="mr-2 text-primary focus:ring-primary">Forever – Lifetime</span>
+                <strong class="tabular-nums">₹2,499</strong>
+              </label>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface">
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span><span>Full customization &amp; live preview</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span><span>Photo gallery (3–9 photos) &amp; all functions</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span><span>RSVP functionality &amp; Google Maps</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span><span>Personalized invitation URL</span></li>
+            </ul>
+          </div>
+          <button id="selectPremiumBtn" type="button" data-plan="Premium" data-price="999" data-validity="90" data-vlabel="90 days – Standard" class="select-plan w-full rounded-full bg-primary text-on-primary py-3 font-label text-label-lg">Selected: Premium (₹999)</button>
+        </div>
+
+        <!-- Bespoke Concierge -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div>
+              <span class="font-label text-label-sm uppercase text-primary">White-Glove</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Bespoke Concierge</h2>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-gutter-sm">₹3,999</p>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span><span>Everything in Premium + Forever validity</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span><span>Custom domain setup assistance</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span><span>Dedicated designer setup via WhatsApp</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span><span>Priority support from Indore team</span></li>
+            </ul>
+          </div>
+          <button type="button" data-plan="Bespoke Concierge" data-price="3999" data-validity="forever" data-vlabel="Forever – Lifetime" class="select-plan w-full rounded-full bg-secondary text-on-secondary py-3 font-label text-label-lg">Select Concierge</button>
+        </div>
+      </section>
+
+      <!-- Razorpay Checkout Section -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg lg:p-gutter-xl">
+
+        <!-- Left: Order Summary & Coupon -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm uppercase tracking-wider text-primary">Order Summary</span>
+          <h3 class="font-headline text-headline-md text-on-surface">Publish Your Wedding Website</h3>
+
+          <div class="bg-surface rounded-md p-gutter-md border border-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex justify-between font-body text-body-md">
+              <span class="text-on-surface-variant">Selected Plan</span>
+              <span id="summaryPlan" class="font-title text-title-md text-on-surface">Premium</span>
+            </div>
+            <div class="flex justify-between font-body text-body-md">
+              <span class="text-on-surface-variant">Validity</span>
+              <span id="summaryValidity" class="text-on-surface font-medium">90 days – Standard</span>
+            </div>
+            <div class="flex justify-between font-body text-body-md">
+              <span class="text-on-surface-variant">Invitation URL</span>
+              <span id="summarySlug" class="text-primary">/w/our-wedding</span>
+            </div>
+            <div class="flex justify-between font-body text-body-md">
+              <span class="text-on-surface-variant">Discount</span>
+              <span id="summaryDiscount" class="text-success tabular-nums">₹0</span>
+            </div>
+            <div class="border-t border-outline-variant pt-gutter-sm flex justify-between items-baseline">
+              <span class="font-title text-title-md text-on-surface">Total Payable (incl. GST)</span>
+              <span id="summaryTotal" class="font-headline text-headline-md text-primary tabular-nums">₹999</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-gutter-sm">
+            <input id="couponInput" type="text" placeholder="Coupon code (try SHUBH20)" class="w-full sm:flex-1 min-w-0 rounded-sm border-outline bg-background text-on-background font-body text-body-md px-3 py-2">
+            <button id="applyCouponBtn" type="button" class="rounded-full border border-outline bg-surface text-on-surface px-gutter-md py-2 font-label text-label-sm">Apply</button>
+          </div>
+          <p id="couponMsg" class="font-label text-label-sm text-success" hidden></p>
+        </div>
+
+        <!-- Right: Interactive Razorpay Payment Panel -->
+        <div class="lg:col-span-7 bg-surface rounded-xl border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">verified_user</span>
+              <div>
+                <p class="font-title text-title-md text-on-surface">Razorpay Checkout (Test/Demo Mode)</p>
+                <p class="font-label text-label-sm text-on-surface-variant">Live Razorpay verification connects via Cloudflare Workers API</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-sm">UPI · Cards · Netbanking</span>
+          </div>
+
+          <p class="text-xs text-on-surface-variant bg-background border border-outline-variant rounded-sm p-3">Do not enter real card/bank details here. In this frontend demo, clicking Pay records a simulated order locally in your browser so you can test the full Dashboard &amp; Expiry flow.</p>
+
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" data-pm="upi" class="pm-btn rounded-full bg-primary text-on-primary px-gutter-md py-1.5 font-label text-label-sm">UPI / QR</button>
+            <button type="button" data-pm="card" class="pm-btn rounded-full bg-surface-container-lowest border border-outline text-on-surface px-gutter-md py-1.5 font-label text-label-sm">Credit / Debit Card</button>
+            <button type="button" data-pm="netbanking" class="pm-btn rounded-full bg-surface-container-lowest border border-outline text-on-surface px-gutter-md py-1.5 font-label text-label-sm">Netbanking</button>
+          </div>
+
+          <div id="pm-upi" class="pm-panel flex flex-col gap-gutter-sm">
+            <label class="font-label text-label-sm text-on-surface">UPI ID (Demo)</label>
+            <input id="upiId" type="text" placeholder="yourname@okaxis" class="rounded-sm border-outline bg-surface-container-lowest text-on-background font-body text-body-md px-3 py-2.5">
+          </div>
+
+          <div id="pm-card" class="pm-panel grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" hidden>
+            <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <label class="font-label text-label-sm text-on-surface">Card Placeholder (Do not enter real card numbers)</label>
+              <input type="text" value="TEST CARD (DEMO)" disabled class="rounded-sm border-outline bg-surface-container text-on-surface-variant font-body text-body-md px-3 py-2.5">
+            </div>
+          </div>
+
+          <div id="pm-netbanking" class="pm-panel flex flex-col gap-gutter-sm" hidden>
+            <label class="font-label text-label-sm text-on-surface">Select Bank (Demo)</label>
+            <select id="bankSel" class="rounded-sm border-outline bg-surface-container-lowest text-on-background font-body text-body-md px-3 py-2.5">
+              <option>HDFC Bank</option>
+              <option>ICICI Bank</option>
+              <option>State Bank of India</option>
+              <option>Axis Bank</option>
+            </select>
+          </div>
+
+          <button id="payNowBtn" type="button" class="w-full rounded-full bg-primary text-on-primary py-3.5 font-label text-label-lg flex items-center justify-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            <span id="payBtnText">Pay ₹999 with Razorpay (Demo)</span>
+          </button>
+
+          <div id="paySuccessBox" class="bg-surface-container-lowest border border-success rounded-md p-gutter-md flex flex-col gap-gutter-sm" hidden>
+            <div class="flex items-center gap-gutter-sm text-success">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+              <span id="paySuccessTitle" class="font-title text-title-md">Demo Order Activated!</span>
+            </div>
+            <p id="paySuccessDetail" class="font-body text-body-md text-on-surface-variant"></p>
+            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+              <a id="successPreviewLink" href="invitation-preview.html" class="rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">Preview Invitation</a>
+              <a href="dashboard.html" class="rounded-full border border-outline bg-surface text-on-surface px-gutter-md py-2 font-label text-label-sm">Go to Dashboard</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-surface-container border-t border-outline-variant py-6 text-center text-xs text-on-surface-variant">
+      Your Invites · Indore, Madhya Pradesh, India · <a href="index.html" class="text-primary underline">Homepage</a> · <a href="dashboard.html" class="text-primary underline">Dashboard</a> · <a href="admin.html" class="text-primary underline">Admin Panel</a>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const tpl = params.get('tpl') || '';
+      const invId = params.get('id') || '';
+      if (tpl) document.getElementById('backWizardLink').href = 'customize.html?tpl=' + encodeURIComponent(tpl);
+
+      function readJson(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; } }
+      function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (_) { return false; } }
+
+      const allInv = readJson('ws_invitations', []);
+      const curInv = (invId ? allInv.find((x) => x && String(x.id) === String(invId)) : null) || readJson('ws_wedding_data', null);
+      const slug = curInv && curInv.groom
+        ? ((curInv.groom + '-' + (curInv.bride || '')).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'our-wedding')
+        : 'our-wedding';
+      document.getElementById('summarySlug').textContent = '/w/' + slug;
+
+      let selectedPlan = 'Premium';
+      let basePrice = 999;
+      let validity = '90';
+      let validityLabel = '90 days – Standard';
+      let discountPct = 0;
+      let paymentMethod = 'UPI';
+
+      function updateSummary() {
+        const discount = Math.round(basePrice * discountPct);
+        const total = Math.max(0, basePrice - discount);
+        document.getElementById('summaryPlan').textContent = selectedPlan;
+        document.getElementById('summaryValidity').textContent = validityLabel;
+        document.getElementById('summaryDiscount').textContent = discount > 0 ? '-₹' + discount.toLocaleString('en-IN') : '₹0';
+        document.getElementById('summaryTotal').textContent = '₹' + total.toLocaleString('en-IN');
+        document.getElementById('payBtnText').textContent = total === 0 ? 'Activate Free Plan (Demo)' : 'Pay ₹' + total.toLocaleString('en-IN') + ' with Razorpay (Demo)';
+      }
+
+      document.querySelectorAll('input[name="validity"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          const p = parseInt(radio.dataset.price, 10) || 999;
+          document.getElementById('premiumCardPrice').textContent = '₹' + p.toLocaleString('en-IN');
+          const pBtn = document.getElementById('selectPremiumBtn');
+          pBtn.dataset.price = String(p);
+          pBtn.dataset.validity = radio.value;
+          pBtn.dataset.vlabel = radio.dataset.label;
+          pBtn.textContent = 'Selected: Premium (₹' + p.toLocaleString('en-IN') + ')';
+          selectedPlan = 'Premium';
+          basePrice = p;
+          validity = radio.value;
+          validityLabel = radio.dataset.label;
+          updateSummary();
+        });
+      });
+
+      document.querySelectorAll('.select-plan').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedPlan = btn.dataset.plan;
+          basePrice = parseInt(btn.dataset.price, 10) || 0;
+          validity = btn.dataset.validity || '90';
+          validityLabel = btn.dataset.vlabel || '90 days – Standard';
+          updateSummary();
+        });
+      });
+
+      document.getElementById('applyCouponBtn').addEventListener('click', () => {
+        const code = (document.getElementById('couponInput').value || '').trim().toUpperCase();
+        const msg = document.getElementById('couponMsg');
+        msg.hidden = false;
+        if (code === 'SHUBH20') {
+          discountPct = 0.20;
+          msg.className = 'font-label text-label-sm text-success';
+          msg.textContent = 'Coupon SHUBH20 applied — 20% off!';
+        } else {
+          discountPct = 0;
+          msg.className = 'font-label text-label-sm text-error';
+          msg.textContent = 'Invalid coupon code. Try SHUBH20.';
+        }
+        updateSummary();
+      });
+
+      document.querySelectorAll('.pm-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.pm;
+          paymentMethod = target.toUpperCase();
+          document.querySelectorAll('.pm-btn').forEach((b) => {
+            const active = b.dataset.pm === target;
+            b.className = 'pm-btn rounded-full px-gutter-md py-1.5 font-label text-label-sm ' + (active ? 'bg-primary text-on-primary' : 'bg-surface-container-lowest border border-outline text-on-surface');
+          });
+          document.querySelectorAll('.pm-panel').forEach((p) => { p.hidden = p.id !== 'pm-' + target; });
+        });
+      });
+
+      document.getElementById('payNowBtn').addEventListener('click', async () => {
+        const payBtn = document.getElementById('payNowBtn');
+        payBtn.disabled = true;
+        const discount = Math.round(basePrice * discountPct);
+        const total = Math.max(0, basePrice - discount);
+        const payId = (total === 0 ? 'free_' : 'demo_pay_') + Date.now();
+        const expiresAt = validity === 'forever' ? null : new Date(Date.now() + Number(validity) * 86400000).toISOString();
+        const couponCode = discountPct > 0 ? (document.getElementById('couponInput').value || '').trim().toUpperCase() : '';
+        const coupleLabel = curInv ? ((curInv.groom || 'Groom') + ' & ' + (curInv.bride || 'Bride')) : 'Guest Demo';
+
+        const payments = readJson('ws_payments', []);
+        payments.push({
+          id: payId,
+          invitationId: curInv ? curInv.id : '',
+          couple: coupleLabel,
+          plan: selectedPlan,
+          validity,
+          validityLabel,
+          method: paymentMethod,
+          amount: total,
+          date: new Date().toISOString(),
+          status: total === 0 ? 'Free Active' : 'Captured (Demo)'
+        });
+        writeJson('ws_payments', payments);
+
+        if (curInv) {
+          curInv.plan = selectedPlan;
+          curInv.validity = validity;
+          curInv.validityDays = validity;
+          curInv.expiresAt = expiresAt;
+          curInv.status = 'Published (Demo)';
+          const idx = allInv.findIndex((x) => x && String(x.id) === String(curInv.id));
+          if (idx >= 0) allInv[idx] = curInv;
+          else allInv.push(curInv);
+          writeJson('ws_invitations', allInv);
+          writeJson('ws_wedding_data', curInv);
+          document.getElementById('successPreviewLink').href = 'invitation-preview.html?id=' + encodeURIComponent(curInv.id || '');
+        }
+
+        let cloudNote = '';
+        if (window.WS_DB && window.WS_DB.savePaymentOrder) {
+          const res = await window.WS_DB.savePaymentOrder({
+            orderRef: payId,
+            invitationClientRef: curInv ? curInv.id : null,
+            couple: coupleLabel,
+            plan: selectedPlan,
+            validity,
+            validityLabel,
+            paymentMethod,
+            couponCode,
+            amountInr: total,
+            status: total === 0 ? 'free_active' : 'demo_captured',
+            expiresAt
+          });
+          cloudNote = res.ok ? ' · Saved in Supabase' : '';
+        }
+
+        payBtn.disabled = false;
+        document.getElementById('paySuccessTitle').textContent = selectedPlan + ' Activated (Local Demo' + cloudNote + ')!';
+        document.getElementById('paySuccessDetail').textContent = 'Reference ID: ' + payId + ' · Validity: ' + validityLabel + ' · URL: https://weddingstories.in/w/' + slug;
+        document.getElementById('paySuccessBox').hidden = false;
+      });
+
+      updateSummary();
+    })();
+  </script>
+</body></html>

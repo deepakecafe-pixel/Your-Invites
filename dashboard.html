@@ -1,0 +1,586 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard — Your Invites</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B2438',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFECED',
+        'on-primary-container': '#66041F',
+        'secondary': '#D6B477',
+        'on-secondary': '#271900',
+        'secondary-container': '#FFEFD7',
+        'on-secondary-container': '#412D00',
+        'background': '#FFFDF9',
+        'on-background': '#282321',
+        'surface': '#F8F3ED',
+        'on-surface': '#282321',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EEE0D7',
+        'on-surface-variant': '#665C56',
+        'muted-text': '#81766F',
+        'outline': '#D1C4BC',
+        'outline-variant': '#E6DDD6',
+        'success': '#206B4A',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'ink-dark': '#24151D',
+        'on-ink-dark': '#FFFDF9',
+      },
+      borderRadius: { 'sm': '6px', 'DEFAULT': '12px', 'md': '16px', 'lg': '20px', 'xl': '28px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '64px', 'page-margin': '24px' },
+      fontFamily: {
+        'display': ['"Playfair"', 'serif'],
+        'headline': ['"Playfair"', 'serif'],
+        'script': ['"Great Vibes"', 'cursive'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'script-lg': ['40px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Dashboard Top Header -->
+    <header class="sticky top-0 z-30 bg-background border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl min-h-[5rem] py-2 flex flex-wrap items-center justify-between gap-gutter-sm">
+        <a href="index.html" class="flex items-center shrink-0">
+          <img src="images/logo.png" alt="Your Invites — Digital Wedding Invitations" class="h-14 w-auto object-contain">
+        </a>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="index.html#templates" class="hidden sm:inline-flex items-center gap-gutter-xs rounded-full border border-outline bg-surface-container-lowest text-on-surface px-gutter-md py-2 font-label text-label-sm whitespace-nowrap hover:bg-surface">
+            <span>Explore Templates</span>
+          </a>
+          <a href="pricing.html" class="hidden sm:inline-flex items-center gap-gutter-xs rounded-full border border-outline bg-surface-container-lowest text-on-surface px-gutter-md py-2 font-label text-label-sm whitespace-nowrap hover:bg-surface">
+            <span>Upgrade Plan</span>
+          </a>
+          <a id="hdrEditLink" href="customize.html" class="inline-flex items-center gap-gutter-xs rounded-full border border-outline bg-surface-container-lowest text-on-surface px-gutter-md py-2 font-label text-label-sm whitespace-nowrap hover:bg-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>Create New Invitation</span>
+          </a>
+          <a id="hdrViewLink" href="invitation-preview.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            <span>Preview Website</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Local Demo Notice -->
+    <div class="bg-secondary-container/70 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-on-secondary-container">
+        <span>Customer Dashboard (Local Browser Demo) — drafts, plans, and payments shown here are stored in this browser until the Cloudflare backend is connected.</span>
+        <a href="admin.html" class="underline font-semibold whitespace-nowrap">Admin Panel →</a>
+      </div>
+    </div>
+
+    <!-- Dashboard Body -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-xl py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Sidebar Navigation -->
+      <aside class="lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="p-gutter-sm mb-gutter-xs border-b border-outline-variant">
+          <p id="sideCouple" class="font-title text-title-md text-on-surface">Welcome to Your Invites</p>
+          <p id="sideMeta" class="font-label text-label-sm text-on-surface-variant">Indore, Madhya Pradesh</p>
+        </div>
+        <button type="button" data-tab="overview" class="dash-tab w-full text-left rounded-sm bg-primary text-on-primary px-3 py-2.5 font-label text-label-lg flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </button>
+        <button type="button" data-tab="invitations" class="dash-tab w-full text-left rounded-sm text-on-surface-variant hover:bg-surface px-3 py-2.5 font-label text-label-lg flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">web</span>
+          <span>My Invitations</span>
+        </button>
+        <button type="button" data-tab="rsvp" class="dash-tab w-full text-left rounded-sm text-on-surface-variant hover:bg-surface px-3 py-2.5 font-label text-label-lg flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">how_to_reg</span>
+          <span>RSVP Management</span>
+        </button>
+        <button type="button" data-tab="payments" class="dash-tab w-full text-left rounded-sm text-on-surface-variant hover:bg-surface px-3 py-2.5 font-label text-label-lg flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+          <span>Payment History</span>
+        </button>
+        <button type="button" data-tab="expiry" class="dash-tab w-full text-left rounded-sm text-on-surface-variant hover:bg-surface px-3 py-2.5 font-label text-label-lg flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+          <span>Website Expiry</span>
+        </button>
+        <button type="button" data-tab="account" class="dash-tab w-full text-left rounded-sm text-on-surface-variant hover:bg-surface px-3 py-2.5 font-label text-label-lg flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+          <span>Account Settings</span>
+        </button>
+        <button type="button" data-tab="inquiry" class="dash-tab w-full text-left rounded-sm text-on-surface-variant hover:bg-surface px-3 py-2.5 font-label text-label-lg flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+          <span>Send Inquiry</span>
+        </button>
+      </aside>
+
+      <!-- Main Panel -->
+      <main class="lg:col-span-9 flex flex-col gap-gutter-lg min-w-0">
+
+        <!-- Tab 1: Overview -->
+        <section class="dash-panel flex flex-col gap-gutter-lg" data-dpanel="overview">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span id="ovStatusBadge" class="rounded-full bg-secondary-container text-on-secondary-container px-3 py-0.5 font-label text-label-sm">Draft</span>
+                <span id="ovTemplateLabel" class="font-label text-label-sm text-on-surface-variant">No invitation created yet</span>
+              </div>
+              <h1 id="ovUrlHeading" class="font-headline text-headline-md text-on-surface break-all">https://weddingstories.in/w/your-wedding</h1>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button id="dashCopyBtn" type="button" class="rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">Copy Link</button>
+              <a id="dashWaBtn" href="https://wa.me/?text=We%20invite%20you%20to%20our%20wedding!" target="_blank" rel="noopener" class="rounded-full bg-secondary text-on-secondary px-gutter-md py-2 font-label text-label-sm">Share on WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+              <span class="font-label text-label-sm text-on-surface-variant">My Invitations</span>
+              <p id="statTotalInv" class="font-headline text-headline-lg text-on-surface tabular-nums mt-gutter-xs">0</p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+              <span class="font-label text-label-sm text-success">Published</span>
+              <p id="statPubInv" class="font-headline text-headline-lg text-success tabular-nums mt-gutter-xs">0</p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+              <span class="font-label text-label-sm text-primary">Payments</span>
+              <p id="statPayments" class="font-headline text-headline-lg text-primary tabular-nums mt-gutter-xs">0</p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+              <span class="font-label text-label-sm text-on-surface-variant">Validity Plan</span>
+              <p id="statValidity" class="font-headline text-title-lg text-on-surface mt-gutter-sm">Free</p>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-md text-on-surface">Quick Actions</h2>
+              <button type="button" data-goto="invitations" class="font-label text-label-sm text-primary underline">Manage All Invitations</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <a href="customize.html" class="border border-outline-variant rounded-md p-gutter-md hover:bg-surface flex flex-col gap-gutter-xs">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">auto_awesome</span>
+                <span class="font-title text-title-md text-on-surface">Create New Invitation</span>
+                <span class="font-body text-body-md text-on-surface-variant">Launch the 8-step builder with live mobile preview.</span>
+              </a>
+              <a href="preview.html" class="border border-outline-variant rounded-md p-gutter-md hover:bg-surface flex flex-col gap-gutter-xs">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">smartphone</span>
+                <span class="font-title text-title-md text-on-surface">Live Template Preview</span>
+                <span class="font-body text-body-md text-on-surface-variant">Compare all 10 interactive wedding templates.</span>
+              </a>
+              <a href="pricing.html" class="border border-outline-variant rounded-md p-gutter-md hover:bg-surface flex flex-col gap-gutter-xs">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">workspace_premium</span>
+                <span class="font-title text-title-md text-on-surface">Plans &amp; Razorpay</span>
+                <span class="font-body text-body-md text-on-surface-variant">Upgrade from ₹999 (90 days, 365 days, or Lifetime).</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: My Invitations -->
+        <section class="dash-panel bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md" data-dpanel="invitations" hidden>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">My Invitations</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Edit, preview, publish, copy links, or share directly on WhatsApp.</p>
+            </div>
+            <a href="customize.html" class="rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Create New</span>
+            </a>
+          </div>
+          <div id="invitationsList" class="flex flex-col gap-gutter-md"></div>
+        </section>
+
+        <!-- Tab 3: RSVP Management -->
+        <section class="dash-panel bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md" data-dpanel="rsvp" hidden>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface">Guest List &amp; RSVPs (Sample Preview)</h2>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" data-rfilter="all" class="rsvp-filter rounded-full bg-primary text-on-primary px-3 py-1 font-label text-label-sm">All</button>
+              <button type="button" data-rfilter="Attending" class="rsvp-filter rounded-full border border-outline-variant px-3 py-1 font-label text-label-sm">Attending</button>
+              <button type="button" data-rfilter="Maybe" class="rsvp-filter rounded-full border border-outline-variant px-3 py-1 font-label text-label-sm">Maybe</button>
+              <button type="button" data-rfilter="Not Attending" class="rsvp-filter rounded-full border border-outline-variant px-3 py-1 font-label text-label-sm">Not Attending</button>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">Live guest RSVPs currently route directly to your WhatsApp. Once the backend database (Cloudflare D1) is connected, responses will sync automatically here.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                  <th class="py-2.5 pr-4">Guest Name</th>
+                  <th class="py-2.5 pr-4">Mobile</th>
+                  <th class="py-2.5 pr-4">Guests</th>
+                  <th class="py-2.5 pr-4">Status</th>
+                  <th class="py-2.5">Message</th>
+                </tr>
+              </thead>
+              <tbody id="rsvpBody" class="divide-y divide-outline-variant font-body text-body-md"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Tab 4: Payment History -->
+        <section class="dash-panel bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md" data-dpanel="payments" hidden>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Payment History</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Records of plans selected through the Razorpay checkout flow (local demo records).</p>
+            </div>
+            <a href="pricing.html" class="rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">View Plans</a>
+          </div>
+          <div id="paymentHistoryList" class="overflow-x-auto"></div>
+        </section>
+
+        <!-- Tab 5: Website Expiry -->
+        <section class="dash-panel bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md" data-dpanel="expiry" hidden>
+          <h2 class="font-headline text-headline-md text-on-surface">Website Expiry Information</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Choose a validity plan that fits your celebration: <strong>90 days – Standard (₹999)</strong>, <strong>365 days – One Year (₹1,499)</strong>, or <strong>Forever – Lifetime (₹2,499)</strong>.</p>
+          <div id="expiryList" class="flex flex-col gap-gutter-sm"></div>
+        </section>
+
+        <!-- Tab 6: Account Settings -->
+        <section class="dash-panel bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md" data-dpanel="account" hidden>
+          <h2 class="font-headline text-headline-md text-on-surface">Account Settings</h2>
+          <form id="accountForm" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="font-label text-label-sm text-on-surface">Full Name<input id="accName" type="text" placeholder="Your full name" class="mt-1 w-full rounded-sm border border-outline bg-background px-3 py-2 font-body text-body-md"></label>
+            <label class="font-label text-label-sm text-on-surface">Email<input id="accEmail" type="email" placeholder="you@example.in" class="mt-1 w-full rounded-sm border border-outline bg-background px-3 py-2 font-body text-body-md"></label>
+            <label class="font-label text-label-sm text-on-surface">WhatsApp / Mobile<input id="accPhone" type="tel" placeholder="+91 98260 XXXXX" class="mt-1 w-full rounded-sm border border-outline bg-background px-3 py-2 font-body text-body-md"></label>
+            <label class="font-label text-label-sm text-on-surface">City<input id="accCity" type="text" value="Indore" class="mt-1 w-full rounded-sm border border-outline bg-background px-3 py-2 font-body text-body-md"></label>
+            <div class="sm:col-span-2 flex items-center gap-gutter-md pt-2">
+              <button type="submit" class="rounded-full bg-primary text-on-primary px-gutter-lg py-2.5 font-label text-label-sm">Save Account Settings</button>
+              <span id="accSavedMsg" hidden class="font-label text-label-sm text-success">Saved in this browser!</span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Tab 7: Send Inquiry / Support -->
+        <section class="dash-panel bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md" data-dpanel="inquiry" hidden>
+          <h2 class="font-headline text-headline-md text-on-surface">Contact &amp; Inquiry</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Send your question, custom design request, or callback request straight to our Supabase backend.</p>
+          <form id="dashInquiryForm" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="font-label text-label-sm text-on-surface">Your Name *<input id="dInqName" required class="mt-1 w-full rounded-sm border border-outline bg-background px-3 py-2 font-body text-body-md"></label>
+            <label class="font-label text-label-sm text-on-surface">WhatsApp / Mobile<input id="dInqPhone" class="mt-1 w-full rounded-sm border border-outline bg-background px-3 py-2 font-body text-body-md"></label>
+            <label class="font-label text-label-sm text-on-surface">Email<input id="dInqEmail" type="email" class="mt-1 w-full rounded-sm border border-outline bg-background px-3 py-2 font-body text-body-md"></label>
+            <label class="font-label text-label-sm text-on-surface">City<input id="dInqCity" value="Indore" class="mt-1 w-full rounded-sm border border-outline bg-background px-3 py-2 font-body text-body-md"></label>
+            <label class="sm:col-span-2 font-label text-label-sm text-on-surface">Message *<textarea id="dInqMsg" required rows="3" placeholder="How can we help with your wedding invitation?" class="mt-1 w-full rounded-sm border border-outline bg-background px-3 py-2 font-body text-body-md"></textarea></label>
+            <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+              <button id="dInqBtn" type="submit" class="rounded-full bg-primary text-on-primary px-gutter-lg py-2.5 font-label text-label-sm">Send Inquiry</button>
+              <span id="dInqStatus" hidden class="font-label text-label-sm"></span>
+            </div>
+          </form>
+        </section>
+
+      </main>
+    </div>
+
+    <footer class="bg-surface-container border-t border-outline-variant py-6 text-center text-xs text-on-surface-variant">
+      Your Invites · Indore, Madhya Pradesh, India · <a href="index.html" class="text-primary underline">Homepage</a> · <a href="pricing.html" class="text-primary underline">Pricing</a> · <a href="admin.html" class="text-primary underline">Admin Panel</a>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script>
+    (function () {
+      const TPL_LABELS = {
+        'royal-purple': 'Royal Purple Luxe',
+        'emerald-green': 'Emerald Garden',
+        'royal-blue': 'Royal Blue Heritage',
+        'ivory': 'Chandan & Priti Floral',
+        'south-indian': 'Temple Blessings',
+        'ram-sita': 'Ram Sita Vivah',
+        'radha-krishna-premium': 'Radha Krishna Premium',
+        'purple': 'Purple Velvet Luxe',
+        'burgundy-royal': 'Burgundy Royal',
+        'south-indian-scroll': 'South Indian Scroll'
+      };
+
+      const SAMPLE_RSVPS = [
+        { name: 'Rohan & Priya Mehta', phone: '+91 98201 44512', guests: 3, status: 'Attending', msg: 'Excited for the Sangeet!' },
+        { name: 'Dr. Arvind Joshi', phone: '+91 99102 77810', guests: 2, status: 'Maybe', msg: 'Confirming flight schedule soon.' },
+        { name: 'Neha & Kabir Malhotra', phone: '+91 98111 30922', guests: 2, status: 'Attending', msg: 'See you in Indore!' },
+        { name: 'Suresh Agarwal', phone: '+91 98260 55109', guests: 1, status: 'Not Attending', msg: 'Sending our warmest blessings.' }
+      ];
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+      function readJson(k, fb) {
+        try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; }
+      }
+      function writeJson(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (_) { return false; }
+      }
+      function makeSlug(inv) {
+        const g = (inv && inv.groom) || 'groom';
+        const b = (inv && inv.bride) || 'bride';
+        return (g + '-' + b).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'our-wedding';
+      }
+      function expiryText(inv) {
+        if (!inv) return 'No active plan';
+        if (inv.validity === 'forever' || inv.validityDays === 'forever') return 'Forever (Lifetime)';
+        if (inv.expiresAt) {
+          const d = new Date(inv.expiresAt);
+          if (!isNaN(d)) {
+            const daysLeft = Math.ceil((d - Date.now()) / 86400000);
+            return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + (daysLeft >= 0 ? ' (' + daysLeft + ' days left)' : ' (Expired)');
+          }
+        }
+        return 'Free draft (no expiry set)';
+      }
+
+      const tabs = document.querySelectorAll('.dash-tab');
+      const panels = document.querySelectorAll('.dash-panel');
+      function switchTab(target) {
+        tabs.forEach((x) => {
+          const active = x.dataset.tab === target;
+          x.classList.toggle('bg-primary', active);
+          x.classList.toggle('text-on-primary', active);
+          x.classList.toggle('text-on-surface-variant', !active);
+          x.classList.toggle('hover:bg-surface', !active);
+        });
+        panels.forEach((p) => { p.hidden = p.dataset.dpanel !== target; });
+      }
+      tabs.forEach((t) => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+      document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.goto)));
+
+      let activeCopyUrl = 'https://weddingstories.in/w/your-wedding';
+
+      function renderAll() {
+        const all = readJson('ws_invitations', []).filter((x) => x && typeof x === 'object');
+        const cur = readJson('ws_wedding_data', null);
+        const payments = readJson('ws_payments', []).filter((x) => x && typeof x === 'object');
+        const primary = all[all.length - 1] || (cur && cur.groom ? cur : null);
+
+        document.getElementById('statTotalInv').textContent = all.length;
+        document.getElementById('statPubInv').textContent = all.filter((x) => /Published/i.test(x.status || '')).length;
+        document.getElementById('statPayments').textContent = payments.length;
+        document.getElementById('statValidity').textContent = (primary && primary.plan) ? primary.plan : 'Free';
+
+        if (primary) {
+          const couple = (primary.groom || 'Groom') + ' & ' + (primary.bride || 'Bride');
+          const slug = makeSlug(primary);
+          activeCopyUrl = 'https://weddingstories.in/w/' + slug;
+          document.getElementById('sideCouple').textContent = couple;
+          document.getElementById('sideMeta').textContent = [primary.weddingDate, primary.city].filter(Boolean).join(' · ') || 'Your Invites';
+          document.getElementById('ovUrlHeading').textContent = activeCopyUrl;
+          document.getElementById('ovTemplateLabel').textContent = 'Template: ' + (TPL_LABELS[primary.template] || primary.template || 'Custom');
+          const isPub = /Published/i.test(primary.status || '');
+          const badge = document.getElementById('ovStatusBadge');
+          badge.textContent = primary.status || 'Draft';
+          badge.className = isPub
+            ? 'rounded-full bg-success text-on-success px-3 py-0.5 font-label text-label-sm'
+            : 'rounded-full bg-secondary-container text-on-secondary-container px-3 py-0.5 font-label text-label-sm';
+          document.getElementById('dashWaBtn').href = 'https://wa.me/?text=' + encodeURIComponent('We invite you to the wedding of ' + couple + '! ' + activeCopyUrl);
+          document.getElementById('hdrViewLink').href = 'invitation-preview.html?id=' + encodeURIComponent(primary.id || '');
+        }
+
+        // Invitations list
+        const listEl = document.getElementById('invitationsList');
+        if (!all.length) {
+          listEl.innerHTML = '<div class="border border-dashed border-outline rounded-lg p-8 text-center flex flex-col items-center gap-3"><p class="font-body text-body-md text-on-surface-variant">You have not saved any invitations yet. Choose a template and create your first wedding website.</p><a href="customize.html" class="rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-sm">Create Your First Invitation</a></div>';
+        } else {
+          listEl.innerHTML = all.slice().reverse().map((inv) => {
+            const id = esc(inv.id || '');
+            const tpl = TPL_LABELS[inv.template] || inv.template || 'royal-purple';
+            const validTpl = TPL_LABELS[inv.template] ? inv.template : 'royal-purple';
+            const isPub = /Published/i.test(inv.status || '');
+            const url = 'https://weddingstories.in/w/' + makeSlug(inv);
+            const waText = encodeURIComponent('We invite you to ' + (inv.groom || '') + ' & ' + (inv.bride || '') + ' wedding! ' + url);
+            return `
+              <article class="border border-outline-variant rounded-lg p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface/50">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="font-title text-title-md text-on-surface">${esc(inv.groom)} &amp; ${esc(inv.bride)}</span>
+                    <span class="rounded-full px-2.5 py-0.5 font-label text-label-sm ${isPub ? 'bg-success text-on-success' : 'bg-secondary-container text-on-secondary-container'}">${esc(inv.status || 'Draft')}</span>
+                    <span class="rounded-full bg-surface-container px-2.5 py-0.5 font-label text-label-sm text-on-surface-variant">${esc(inv.plan || 'Free')}</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant">${esc(tpl)} · ${esc(inv.weddingDate || 'Date TBA')} · Expiry: ${esc(expiryText(inv))}</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <a href="customize.html?tpl=${encodeURIComponent(validTpl)}" class="rounded-full border border-outline bg-background px-3 py-1.5 font-label text-label-sm">Edit</a>
+                  <a href="invitation-preview.html?id=${encodeURIComponent(inv.id || '')}" class="rounded-full border border-outline bg-background px-3 py-1.5 font-label text-label-sm">Preview</a>
+                  <button type="button" data-toggle-pub="${id}" class="rounded-full border border-primary text-primary px-3 py-1.5 font-label text-label-sm">${isPub ? 'Unpublish' : 'Publish'}</button>
+                  <button type="button" data-copy-url="${esc(url)}" class="rounded-full border border-outline bg-background px-3 py-1.5 font-label text-label-sm">Copy Link</button>
+                  <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" class="rounded-full bg-secondary text-on-secondary px-3 py-1.5 font-label text-label-sm">WhatsApp</a>
+                  <a href="pricing.html?tpl=${encodeURIComponent(validTpl)}&id=${encodeURIComponent(inv.id || '')}" class="rounded-full bg-primary text-on-primary px-3 py-1.5 font-label text-label-sm">Upgrade</a>
+                  <button type="button" data-del-inv="${id}" class="rounded-full border border-error text-error px-3 py-1.5 font-label text-label-sm">Delete</button>
+                </div>
+              </article>
+            `;
+          }).join('');
+        }
+
+        // Payment history
+        const payEl = document.getElementById('paymentHistoryList');
+        if (!payments.length) {
+          payEl.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">No payments recorded yet. When you upgrade to a Premium or Concierge plan, your Razorpay demo receipt will appear here.</p>';
+        } else {
+          payEl.innerHTML = '<table class="w-full text-left border-collapse"><thead><tr class="border-b border-outline-variant font-label text-label-sm text-on-surface-variant"><th class="py-2 pr-4">Payment ID</th><th class="py-2 pr-4">Plan &amp; Validity</th><th class="py-2 pr-4">Amount</th><th class="py-2 pr-4">Date</th><th class="py-2">Status</th></tr></thead><tbody class="divide-y divide-outline-variant font-body text-body-md">' +
+            payments.slice().reverse().map((p) => `<tr><td class="py-2.5 pr-4 font-label text-label-sm">${esc(p.id)}</td><td class="py-2.5 pr-4">${esc(p.plan)} (${esc(p.validityLabel || p.validity || '')})</td><td class="py-2.5 pr-4 tabular-nums">₹${Number(p.amount || 0).toLocaleString('en-IN')}</td><td class="py-2.5 pr-4">${esc(p.date ? new Date(p.date).toLocaleDateString('en-IN') : '')}</td><td class="py-2.5"><span class="rounded-full bg-success text-on-success px-2.5 py-0.5 font-label text-label-sm">${esc(p.status || 'Captured (Demo)')}</span></td></tr>`).join('') +
+            '</tbody></table>';
+        }
+
+        // Expiry list
+        const expEl = document.getElementById('expiryList');
+        if (!all.length) {
+          expEl.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">Create an invitation first to view its website validity and expiry date.</p>';
+        } else {
+          expEl.innerHTML = all.map((inv) => `
+            <div class="border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-title text-title-md text-on-surface">${esc(inv.groom)} &amp; ${esc(inv.bride)}</p>
+                <p class="font-body text-body-md text-on-surface-variant">${esc(inv.plan || 'Free')} · ${esc(expiryText(inv))}</p>
+              </div>
+              <a href="pricing.html?tpl=${encodeURIComponent(TPL_LABELS[inv.template] ? inv.template : 'royal-purple')}&id=${encodeURIComponent(inv.id || '')}" class="rounded-full border border-primary text-primary px-4 py-1.5 font-label text-label-sm">Extend Validity</a>
+            </div>`).join('');
+        }
+      }
+
+      document.getElementById('invitationsList').addEventListener('click', (e) => {
+        const pubBtn = e.target.closest('[data-toggle-pub]');
+        if (pubBtn) {
+          const id = pubBtn.dataset.togglePub;
+          const all = readJson('ws_invitations', []);
+          const item = all.find((x) => x && String(x.id) === String(id));
+          if (item) {
+            item.status = /Published/i.test(item.status || '') ? 'Draft' : 'Published (Demo)';
+            writeJson('ws_invitations', all);
+            renderAll();
+          }
+          return;
+        }
+        const copyBtn = e.target.closest('[data-copy-url]');
+        if (copyBtn) {
+          const u = copyBtn.dataset.copyUrl;
+          if (navigator.clipboard) navigator.clipboard.writeText(u).catch(() => {});
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = 'Copy Link'; }, 1800);
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-inv]');
+        if (delBtn && confirm('Delete this invitation draft from this browser?')) {
+          const id = delBtn.dataset.delInv;
+          const next = readJson('ws_invitations', []).filter((x) => x && String(x.id) !== String(id));
+          writeJson('ws_invitations', next);
+          const cur = readJson('ws_wedding_data', null);
+          if (cur && String(cur.id) === String(id)) localStorage.removeItem('ws_wedding_data');
+          renderAll();
+        }
+      });
+
+      function renderRsvps(filter) {
+        const rows = SAMPLE_RSVPS.filter((r) => filter === 'all' || r.status === filter);
+        document.getElementById('rsvpBody').innerHTML = rows.map((r) => `
+          <tr>
+            <td class="py-3 pr-4 font-title text-on-surface">${esc(r.name)}</td>
+            <td class="py-3 pr-4 tabular-nums text-on-surface-variant">${esc(r.phone)}</td>
+            <td class="py-3 pr-4 tabular-nums">${r.guests}</td>
+            <td class="py-3 pr-4"><span class="rounded-full px-2.5 py-0.5 font-label text-label-sm ${r.status === 'Attending' ? 'bg-success text-on-success' : r.status === 'Maybe' ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container text-on-surface-variant'}">${esc(r.status)}</span></td>
+            <td class="py-3 text-on-surface-variant">${esc(r.msg)}</td>
+          </tr>`).join('');
+      }
+      document.querySelectorAll('.rsvp-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.rsvp-filter').forEach((b) => {
+            const a = b === btn;
+            b.className = 'rsvp-filter rounded-full px-3 py-1 font-label text-label-sm ' + (a ? 'bg-primary text-on-primary' : 'border border-outline-variant text-on-surface');
+          });
+          renderRsvps(btn.dataset.rfilter);
+        });
+      });
+
+      document.getElementById('dashCopyBtn').addEventListener('click', () => {
+        const btn = document.getElementById('dashCopyBtn');
+        if (navigator.clipboard) navigator.clipboard.writeText(activeCopyUrl).catch(() => {});
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Link'; }, 1800);
+      });
+
+      // Account settings
+      const acc = readJson('ws_account', {});
+      if (acc.name) document.getElementById('accName').value = acc.name;
+      if (acc.email) document.getElementById('accEmail').value = acc.email;
+      if (acc.phone) document.getElementById('accPhone').value = acc.phone;
+      if (acc.city) document.getElementById('accCity').value = acc.city;
+      document.getElementById('accountForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        writeJson('ws_account', {
+          name: document.getElementById('accName').value.trim(),
+          email: document.getElementById('accEmail').value.trim(),
+          phone: document.getElementById('accPhone').value.trim(),
+          city: document.getElementById('accCity').value.trim()
+        });
+        const msg = document.getElementById('accSavedMsg');
+        msg.hidden = false;
+        setTimeout(() => { msg.hidden = true; }, 2200);
+      });
+
+      document.getElementById('dashInquiryForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('dInqBtn');
+        const st = document.getElementById('dInqStatus');
+        btn.disabled = true;
+        st.hidden = false;
+        st.className = 'font-label text-label-sm text-on-surface-variant';
+        st.textContent = 'Sending inquiry…';
+        const res = window.WS_DB
+          ? await window.WS_DB.saveInquiry({
+              name: document.getElementById('dInqName').value,
+              phone: document.getElementById('dInqPhone').value,
+              email: document.getElementById('dInqEmail').value,
+              city: document.getElementById('dInqCity').value,
+              message: document.getElementById('dInqMsg').value,
+              sourcePage: 'dashboard.html'
+            })
+          : { ok: false, error: 'Database client unavailable' };
+        btn.disabled = false;
+        if (res.ok) {
+          st.className = 'font-label text-label-sm text-success';
+          st.textContent = 'Inquiry saved in Supabase! We will reach out shortly.';
+          e.target.reset();
+        } else {
+          st.className = 'font-label text-label-sm text-error';
+          st.textContent = 'Could not save inquiry: ' + (res.error || 'Try again');
+        }
+      });
+
+      renderAll();
+      renderRsvps('all');
+    })();
+  </script>
+</body></html>

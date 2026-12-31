@@ -1,0 +1,40 @@
+// WeddingStories: customer data is loaded from same-origin localStorage.
+const DEFAULT_WEDDING = {
+  groom: "Rahul", groomFull: "Rahul Pachore", groomParents: "Son of Nanakram & Sita Pachore",
+  bride: "Pallavi", brideFull: "Pallavi Bhalse", brideParents: "Daughter of Swaminath & Kanti Bhalse",
+  weddingDate: "2027-02-27", city: "Indore", venue: "Maa Savitri Garden",
+  address: "MR 10, Heera Nagar, Indore, MP", countdownTo: "2027-02-27T19:00:00+05:30",
+  phone: "919243622108",
+  functions: [
+    ["Ganesh Pujan", "26 February 2027", "11:00 AM"],
+    ["Mata Pujan", "26 February 2027", "2:00 PM"],
+    ["Mehendi", "26 February 2027", "5:00 PM"],
+    ["Haldi", "27 February 2027", "11:00 AM"],
+    ["Mandap", "27 February 2027", "1:00 PM"],
+    ["Mamera", "27 February 2027", "3:00 PM"],
+    ["Baraat", "27 February 2027", "5:00 PM"],
+    ["Reception", "27 February 2027", "7:00 PM"],
+    ["Phere", "27 February 2027", "11:00 PM"]
+  ],
+  photos: ["assets/moments.webp","assets/f1.webp","assets/f2.webp"]
+};
+const C = (() => {
+  const merged = { ...DEFAULT_WEDDING };
+  try {
+    const WS_PARAMS = new URLSearchParams(location.search);
+  const WS_DATA = WS_PARAMS.get("custom") === "1" ? JSON.parse(localStorage.getItem("ws_wedding_data") || "{}") : null;
+    if (WS_DATA && typeof WS_DATA === "object") {
+      Object.keys(WS_DATA).forEach((k) => {
+        const v = WS_DATA[k];
+        if (v === "" || v === null || v === undefined) return;
+        if (Array.isArray(v) && v.length === 0) return;
+        merged[k] = v;
+      });
+      if (merged.phone) merged.phone = String(merged.phone).replace(/\D+/g, "");
+      if ((!WS_DATA.countdownTo || isNaN(new Date(WS_DATA.countdownTo))) && WS_DATA.weddingDate) {
+        merged.countdownTo = WS_DATA.weddingDate + "T19:00:00+05:30";
+      }
+    }
+  } catch (_) {}
+  return merged;
+})();

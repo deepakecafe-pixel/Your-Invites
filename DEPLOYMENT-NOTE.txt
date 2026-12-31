@@ -1,0 +1,3 @@
+WeddingStories Cloudflare Pages frontend preview.
+
+Root index.html is the Stitch marketplace homepage. Image assets are copied to /images so its relative paths resolve. Linked preview and wizard links point to the included Stitch prototype screens. This package is a visual frontend preview only: authentication, customer data persistence, cloud photo storage, payment verification, publishing/subdomains and 90-day expiry are not implemented. Do not use for real customer data or production sales yet.
