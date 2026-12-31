@@ -158,7 +158,7 @@ globalThis.tailwind.config = {
                 <span id="ovStatusBadge" class="rounded-full bg-secondary-container text-on-secondary-container px-3 py-0.5 font-label text-label-sm">Draft</span>
                 <span id="ovTemplateLabel" class="font-label text-label-sm text-on-surface-variant">No invitation created yet</span>
               </div>
-              <h1 id="ovUrlHeading" class="font-headline text-headline-md text-on-surface break-all">https://weddingstories.in/w/your-wedding</h1>
+              <h1 id="ovUrlHeading" class="font-headline text-headline-md text-on-surface break-all">https://yourinvites.in/w/your-wedding</h1>
             </div>
             <div class="flex flex-wrap gap-gutter-sm">
               <button id="dashCopyBtn" type="button" class="rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">Copy Link</button>
@@ -378,7 +378,7 @@ globalThis.tailwind.config = {
       tabs.forEach((t) => t.addEventListener('click', () => switchTab(t.dataset.tab)));
       document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.goto)));
 
-      let activeCopyUrl = 'https://weddingstories.in/w/your-wedding';
+      let activeCopyUrl = 'https://yourinvites.in/w/your-wedding';
 
       function renderAll() {
         const all = readJson('ws_invitations', []).filter((x) => x && typeof x === 'object');
@@ -394,7 +394,7 @@ globalThis.tailwind.config = {
         if (primary) {
           const couple = (primary.groom || 'Groom') + ' & ' + (primary.bride || 'Bride');
           const slug = makeSlug(primary);
-          activeCopyUrl = 'https://weddingstories.in/w/' + slug;
+          activeCopyUrl = 'https://yourinvites.in/w/' + slug;
           document.getElementById('sideCouple').textContent = couple;
           document.getElementById('sideMeta').textContent = [primary.weddingDate, primary.city].filter(Boolean).join(' · ') || 'Your Invites';
           document.getElementById('ovUrlHeading').textContent = activeCopyUrl;
@@ -419,7 +419,7 @@ globalThis.tailwind.config = {
             const tpl = TPL_LABELS[inv.template] || inv.template || 'royal-purple';
             const validTpl = TPL_LABELS[inv.template] ? inv.template : 'royal-purple';
             const isPub = /Published/i.test(inv.status || '');
-            const url = 'https://weddingstories.in/w/' + makeSlug(inv);
+            const url = 'https://yourinvites.in/w/' + makeSlug(inv);
             const waText = encodeURIComponent('We invite you to ' + (inv.groom || '') + ' & ' + (inv.bride || '') + ' wedding! ' + url);
             return `
               <article class="border border-outline-variant rounded-lg p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface/50">

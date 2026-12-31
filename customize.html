@@ -406,7 +406,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
             <div class="flex justify-between"><span class="font-label text-label-sm text-on-surface-variant">Selected Template</span><span id="summaryTplName" class="font-label text-label-sm text-on-surface">Royal Purple Luxe</span></div>
             <div class="flex justify-between"><span class="font-label text-label-sm text-on-surface-variant">Couple</span><span id="summaryCouple" class="font-label text-label-sm text-on-surface">Aarav &amp; Meera</span></div>
-            <div class="flex justify-between"><span class="font-label text-label-sm text-on-surface-variant">Wedding URL</span><span id="summarySlug" class="font-label text-label-sm text-primary">weddingstories.in/w/aarav-meera</span></div>
+            <div class="flex justify-between"><span class="font-label text-label-sm text-on-surface-variant">Wedding URL</span><span id="summarySlug" class="font-label text-label-sm text-primary">yourinvites.in/w/aarav-meera</span></div>
           </div>
 
           <button id="publishBtn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary py-3.5 px-gutter-lg font-label text-label-lg">
@@ -417,10 +417,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Share Card (shown after Publish) -->
           <div id="publishedCard" hidden class="bg-primary-container border border-primary rounded-md p-gutter-md flex flex-col gap-gutter-sm">
             <p class="font-title text-title-md text-on-primary-container">Congratulations! Your Wedding Website Is Live.</p>
-            <p id="publishedUrlText" class="font-label text-label-sm text-on-primary-container bg-background px-3 py-2 rounded-sm border border-outline-variant">https://weddingstories.in/w/aarav-meera</p>
+            <p id="publishedUrlText" class="font-label text-label-sm text-on-primary-container bg-background px-3 py-2 rounded-sm border border-outline-variant">https://yourinvites.in/w/aarav-meera</p>
             <div class="flex flex-wrap gap-gutter-sm">
               <button id="copyUrlBtn" type="button" class="rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">Copy Link</button>
-              <a id="waShareBtn" href="https://wa.me/?text=We%20invite%20you%20to%20our%20wedding!%20https%3A%2F%2Fweddingstories.in%2Fw%2Faarav-meera" target="_blank" rel="noopener" class="rounded-full bg-success text-on-success px-gutter-md py-2 font-label text-label-sm">Share on WhatsApp</a>
+              <a id="waShareBtn" href="https://wa.me/?text=We%20invite%20you%20to%20our%20wedding!%20https%3A%2F%2Fyourinvites.in%2Fw%2Faarav-meera" target="_blank" rel="noopener" class="rounded-full bg-success text-on-success px-gutter-md py-2 font-label text-label-sm">Share on WhatsApp</a>
               <a id="openPreviewBtn" href="invitation-preview.html" class="rounded-full border border-outline bg-background text-on-surface px-gutter-md py-2 font-label text-label-sm">Open Wedding Website</a>
               <a id="openRealTemplateBtn" href="templates/royal-purple/index.html?custom=1" target="_blank" rel="noopener" class="rounded-full border border-outline bg-background text-on-surface px-gutter-md py-2 font-label text-label-sm">Open Full Template ↗</a>
               <a id="choosePlanBtn" href="pricing.html?tpl=royal-purple" class="rounded-full bg-secondary text-on-secondary px-gutter-md py-2 font-label text-label-sm">Choose Plan &amp; Validity (₹999+)</a>
@@ -871,8 +871,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('pvCouple').textContent = g + ' & ' + b;
         document.getElementById('summaryCouple').textContent = g + ' & ' + b;
         const slug = (g + '-' + b).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'our-wedding';
-        const pubUrl = 'https://weddingstories.in/w/' + slug;
-        document.getElementById('summarySlug').textContent = 'weddingstories.in/w/' + slug;
+        const pubUrl = 'https://yourinvites.in/w/' + slug;
+        document.getElementById('summarySlug').textContent = 'yourinvites.in/w/' + slug;
         document.getElementById('publishedUrlText').textContent = pubUrl;
         const waBtn = document.getElementById('waShareBtn');
         if (waBtn) {
