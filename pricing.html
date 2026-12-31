@@ -276,6 +276,7 @@ globalThis.tailwind.config = {
     </footer>
   </div>
 
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js"></script>
   <script>
@@ -377,35 +378,98 @@ globalThis.tailwind.config = {
         const couponCode = discountPct > 0 ? (document.getElementById('couponInput').value || '').trim().toUpperCase() : '';
         const coupleLabel = curInv ? ((curInv.groom || 'Groom') + ' & ' + (curInv.bride || 'Bride')) : 'Guest Demo';
 
-        const payments = readJson('ws_payments', []);
-        payments.push({
-          id: payId,
-          invitationId: curInv ? curInv.id : '',
-          couple: coupleLabel,
-          plan: selectedPlan,
-          validity,
-          validityLabel,
-          method: paymentMethod,
-          amount: total,
-          date: new Date().toISOString(),
-          status: total === 0 ? 'Free Active' : 'Captured (Demo)'
-        });
-        writeJson('ws_payments', payments);
+        // Helper to persist activation locally + show success banner
+        function finalizeSuccess(refId, titleText, isPaid) {
+          const payments = readJson('ws_payments', []);
+          payments.push({
+            id: refId,
+            invitationId: curInv ? curInv.id : '',
+            couple: coupleLabel,
+            plan: selectedPlan,
+            validity,
+            validityLabel,
+            method: isPaid ? 'RAZORPAY' : paymentMethod,
+            amount: total,
+            date: new Date().toISOString(),
+            status: total === 0 ? 'Free Active' : (isPaid ? 'Paid (Verified)' : 'Captured (Demo)')
+          });
+          writeJson('ws_payments', payments);
 
-        if (curInv) {
-          curInv.plan = selectedPlan;
-          curInv.validity = validity;
-          curInv.validityDays = validity;
-          curInv.expiresAt = expiresAt;
-          curInv.status = 'Published (Demo)';
-          const idx = allInv.findIndex((x) => x && String(x.id) === String(curInv.id));
-          if (idx >= 0) allInv[idx] = curInv;
-          else allInv.push(curInv);
-          writeJson('ws_invitations', allInv);
-          writeJson('ws_wedding_data', curInv);
-          document.getElementById('successPreviewLink').href = 'invitation-preview.html?id=' + encodeURIComponent(curInv.id || '');
+          if (curInv) {
+            curInv.plan = selectedPlan;
+            curInv.validity = validity;
+            curInv.validityDays = validity;
+            curInv.expiresAt = expiresAt;
+            curInv.status = isPaid ? 'Published' : 'Published (Demo)';
+            const idx = allInv.findIndex((x) => x && String(x.id) === String(curInv.id));
+            if (idx >= 0) allInv[idx] = curInv;
+            else allInv.push(curInv);
+            writeJson('ws_invitations', allInv);
+            writeJson('ws_wedding_data', curInv);
+            document.getElementById('successPreviewLink').href = 'invitation-preview.html?id=' + encodeURIComponent(curInv.id || '');
+          }
+
+          document.getElementById('paySuccessTitle').textContent = titleText;
+          document.getElementById('paySuccessDetail').textContent = 'Reference ID: ' + refId + ' · Validity: ' + validityLabel + ' · URL: https://weddingstories.in/w/' + slug;
+          document.getElementById('paySuccessBox').hidden = false;
         }
 
+        // Paid plans try the real Razorpay Edge Functions first; if keys aren't set yet, gracefully fall back to Demo mode
+        if (total > 0 && window.WS_DB && typeof window.Razorpay === 'function') {
+          try {
+            const createRes = await fetch(window.WS_DB.url + '/functions/v1/razorpay-create-order', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                plan: selectedPlan,
+                validity,
+                couponCode,
+                couple: coupleLabel,
+                invitationClientRef: curInv ? curInv.id : null
+              })
+            });
+            const orderData = await createRes.json().catch(() => ({}));
+            if (createRes.ok && orderData.configured && orderData.order_id && orderData.key_id) {
+              const rzp = new window.Razorpay({
+                key: orderData.key_id,
+                amount: orderData.amount,
+                currency: orderData.currency || 'INR',
+                name: 'Your Invites',
+                description: orderData.plan + ' · ' + (orderData.validity_label || validityLabel),
+                order_id: orderData.order_id,
+                prefill: { name: coupleLabel },
+                theme: { color: '#8B2438' },
+                handler: async function (response) {
+                  const vRes = await fetch(window.WS_DB.url + '/functions/v1/razorpay-verify-payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(response)
+                  });
+                  const vData = await vRes.json().catch(() => ({}));
+                  if (vRes.ok && vData.verified) {
+                    finalizeSuccess(response.razorpay_payment_id, selectedPlan + ' Activated (Verified via Razorpay)!', true);
+                  } else {
+                    alert('Payment verification failed: ' + (vData.error || 'Please contact support.'));
+                  }
+                  payBtn.disabled = false;
+                },
+                modal: {
+                  ondismiss: function () { payBtn.disabled = false; }
+                }
+              });
+              rzp.on('payment.failed', function (resp) {
+                alert('Payment failed: ' + (resp && resp.error && resp.error.description ? resp.error.description : 'Try again.'));
+                payBtn.disabled = false;
+              });
+              rzp.open();
+              return;
+            }
+          } catch (_) {
+            // Fall through to demo mode if Edge Function is unreachable or keys not configured yet
+          }
+        }
+
+        // Demo / Free fallback path
         let cloudNote = '';
         if (window.WS_DB && window.WS_DB.savePaymentOrder) {
           const res = await window.WS_DB.savePaymentOrder({
@@ -425,9 +489,7 @@ globalThis.tailwind.config = {
         }
 
         payBtn.disabled = false;
-        document.getElementById('paySuccessTitle').textContent = selectedPlan + ' Activated (Local Demo' + cloudNote + ')!';
-        document.getElementById('paySuccessDetail').textContent = 'Reference ID: ' + payId + ' · Validity: ' + validityLabel + ' · URL: https://weddingstories.in/w/' + slug;
-        document.getElementById('paySuccessBox').hidden = false;
+        finalizeSuccess(payId, selectedPlan + ' Activated (' + (total === 0 ? 'Free Plan' : 'Demo Mode') + cloudNote + ')!', false);
       });
 
       updateSummary();
