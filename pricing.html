@@ -373,7 +373,7 @@ globalThis.tailwind.config = {
         const total = Math.max(0, basePrice - discount);
         const payId = (total === 0 ? 'free_' : 'demo_pay_') + Date.now();
         const expiresAt = validity === 'forever' ? null : new Date(Date.now() + Number(validity) * 86400000).toISOString();
-        const couponCode = discountPct > 0 ? (document.getElementById('couponInput').value || '').trim().toUpperCase() : '';
+        const couponCode = (document.getElementById('couponInput').value || '').trim().toUpperCase();
         const coupleLabel = curInv ? ((curInv.groom || 'Groom') + ' & ' + (curInv.bride || 'Bride')) : 'Guest Demo';
 
         // Helper to persist activation locally + show success banner
