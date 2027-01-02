@@ -1370,7 +1370,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         const liveBadge = document.createElement('span');
         liveBadge.className = 'ws-pv-live';
-        liveBadge.innerHTML = '<span class="ws-pv-dot"></span><span>Playing</span>';
+        liveBadge.innerHTML = '<span class="ws-pv-dot"></span><span class="ws-pv-label">Opening…</span>';
+        const liveLabel = liveBadge.querySelector('.ws-pv-label');
         mediaBox.appendChild(liveBadge);
 
         // Keep top-left Free/Premium badge above iframe
@@ -1381,32 +1382,65 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           window.location.href = pvLink.getAttribute('href');
         });
 
+        let prefetched = false;
+        function prefetchTemplate() {
+          if (prefetched || !canHover) return;
+          prefetched = true;
+          try {
+            const link = document.createElement('link');
+            link.rel = 'prefetch';
+            link.as = 'document';
+            link.href = 'templates/' + encodeURIComponent(slug) + '/index.html';
+            document.head.appendChild(link);
+          } catch (_) {}
+        }
+
+        // Warm template HTML lazily when card scrolls near viewport (zero initial load cost)
+        if (canHover && 'IntersectionObserver' in window) {
+          const pfObs = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              prefetchTemplate();
+              pfObs.disconnect();
+            }
+          }, { rootMargin: '250px' });
+          pfObs.observe(card);
+        }
+
         let hoverTimer = null;
         let iframe = null;
         let scrollRaf = null;
         let scrollStartTimer = null;
+        let openTimer = null;
+        let fadeTimer = null;
         let active = false;
 
         function stopPreview() {
           active = false;
           clearTimeout(hoverTimer);
+          clearTimeout(openTimer);
+          clearTimeout(fadeTimer);
           clearTimeout(scrollStartTimer);
           if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = null; }
           liveBadge.classList.remove('is-on');
+          if (liveLabel) liveLabel.textContent = 'Opening…';
           if (canHover) hint.style.opacity = '1';
           if (iframe) {
             const old = iframe;
             iframe = null;
             old.classList.remove('is-ready');
-            setTimeout(() => { try { old.remove(); } catch (_) {} }, 200);
+            setTimeout(() => { try { old.remove(); } catch (_) {} }, 180);
           }
         }
 
         function startAutoScroll(win, doc) {
           let y = 0;
           let last = performance.now();
-          let pauseUntil = 0;
-          const speed = 55; // px per second inside 390px template frame
+          let pauseUntil = nowOr(last) + 250;
+          const speed = 42; // calm, readable scroll (px/s inside 390px frame)
+
+          function nowOr(fallback) {
+            return (typeof performance !== 'undefined' && performance.now) ? performance.now() : fallback;
+          }
 
           function step(now) {
             if (!active || !iframe) return;
@@ -1418,7 +1452,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 y += speed * dt;
                 if (y >= maxScroll) {
                   y = 0;
-                  pauseUntil = now + 900;
+                  pauseUntil = now + 800;
                 }
                 try { win.scrollTo(0, y); } catch (_) {}
               }
@@ -1431,10 +1465,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         function startPreview() {
           if (!canHover || active) return;
           active = true;
+          prefetchTemplate();
+          hint.style.opacity = '0';
+          if (liveLabel) liveLabel.textContent = 'Opening…';
+          liveBadge.classList.add('is-on');
+
           hoverTimer = setTimeout(() => {
             if (!active) return;
-            hint.style.opacity = '0';
-            liveBadge.classList.add('is-on');
 
             const boxW = mediaBox.clientWidth || 300;
             const boxH = mediaBox.clientHeight || 533;
@@ -1455,6 +1492,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             fr.addEventListener('load', () => {
               if (!active || iframe !== fr) return;
               fr.classList.add('is-ready');
+              if (liveLabel) liveLabel.textContent = 'Playing';
               try {
                 const win = fr.contentWindow;
                 const doc = fr.contentDocument || (win && win.document);
@@ -1462,12 +1500,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
                 silenceIframeAudio(win, doc);
 
-                // Speed up envelope/curtain reveal inside the hover preview only (original template stays untouched)
+                // Fast envelope/curtain reveal inside hover preview only (original templates untouched)
                 try {
                   const fast = doc.createElement('style');
                   fast.textContent = `
                     #flap, #card, #gate, #cover, #patra, #door, .half, .win, .cur {
-                      transition-duration: 0.7s !important;
+                      transition-duration: 0.3s !important;
                       transition-delay: 0s !important;
                     }
                     .s { filter: none !important; }
@@ -1475,8 +1513,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   doc.head.appendChild(fast);
                 } catch (_) {}
 
-                // Trigger each template's opening animation right away
-                setTimeout(() => {
+                // Trigger opening animation almost immediately
+                openTimer = setTimeout(() => {
                   if (!active || iframe !== fr) return;
                   silenceIframeAudio(win, doc);
                   const opener = doc.querySelector('#seal, #patra, #gate, #env, #door');
@@ -1487,17 +1525,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   if (gateEl) gateEl.classList.add('open');
                   const coverEl = doc.getElementById('cover');
                   if (coverEl) coverEl.classList.add('a');
-                }, 250);
+                }, 60);
 
-                // Fade out & clear cover/gate quickly so the live invitation scrolls smoothly during hover
-                setTimeout(() => {
+                // Fade gate/cover swiftly
+                fadeTimer = setTimeout(() => {
                   if (!active || iframe !== fr) return;
                   const gateEl = doc.getElementById('gate');
                   if (gateEl) gateEl.classList.add('out');
                   const coverEl = doc.getElementById('cover');
                   if (coverEl) coverEl.classList.add('b');
-                }, 1150);
+                }, 360);
 
+                // Clear overlay and begin calm, readable auto-scroll right away
                 scrollStartTimer = setTimeout(() => {
                   if (!active || iframe !== fr) return;
                   silenceIframeAudio(win, doc);
@@ -1506,15 +1545,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   const coverEl = doc.getElementById('cover');
                   if (coverEl) { try { coverEl.remove(); } catch (_) {} }
                   try { doc.body.classList.remove('lock'); } catch (_) {}
-                  // Mark sections visible so reveal animations show cleanly during scroll
                   try { doc.querySelectorAll('.s, .pg, .reveal').forEach((s) => s.classList.add('in', 'see')); } catch (_) {}
                   startAutoScroll(win, doc);
-                }, 1750);
+                }, 600);
               } catch (_) {}
             });
 
             mediaBox.appendChild(fr);
-          }, 120);
+          }, 0);
         }
 
         if (canHover) {
