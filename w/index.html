@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation — Your Invites</title>
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <style>
+    :root {
+      --bg: #FFFDF9;
+      --surface: #F8F3ED;
+      --card: #FFFFFF;
+      --primary: #8B2438;
+      --gold: #D6B477;
+      --ink: #282321;
+      --muted: #665C56;
+      --line: #E6DDD6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    #tplFrame { position: fixed; inset: 0; width: 100vw; height: 100vh; border: 0; background: #fff; display: none; z-index: 10; }
+    .state-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(circle at top, #FFEFD7 0%, #FFFDF9 55%); }
+    .state-card { max-width: 480px; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 36px 28px; text-align: center; box-shadow: 0 18px 48px rgba(40, 35, 33, 0.08); }
+    .state-card img { height: 56px; width: auto; margin-bottom: 18px; }
+    .state-card h1 { font-family: Georgia, serif; font-size: 26px; color: var(--primary); margin: 0 0 10px; }
+    .state-card p { font-size: 15px; color: var(--muted); line-height: 1.6; margin: 0 0 22px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 22px; border-radius: 9999px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: var(--card); color: var(--ink); border-color: var(--line); }
+    .btn-gold { background: var(--gold); color: #271900; }
+
+    /* Personalized fallback page for single-file standalone templates */
+    .inv-page { max-width: 880px; margin: 0 auto; padding: 28px 18px 60px; }
+    .hero { text-align: center; padding: 54px 22px; border-radius: 24px; background: linear-gradient(155deg, #6d1c2e 0%, #8B2438 55%, #4a121f 100%); color: #FFFDF9; border: 1px solid rgba(214,180,119,0.55); box-shadow: 0 20px 50px rgba(74,18,31,0.22); }
+    .hero .eyebrow { letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px; color: #FFE9B8; margin-bottom: 12px; }
+    .hero h1 { font-family: Georgia, serif; font-size: clamp(34px, 7vw, 62px); line-height: 1.12; margin: 0 0 12px; }
+    .hero .sub { font-size: 16px; color: #FFECED; margin: 0 0 18px; }
+    .hero .quote { max-width: 560px; margin: 16px auto 0; font-style: italic; font-size: 15px; color: #FFE9B8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 22px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .card h2 { font-family: Georgia, serif; font-size: 21px; color: var(--primary); margin: 0 0 10px; }
+    .muted { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 4px 0; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+    .gallery img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
+    .rsvp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .rsvp-grid input, .rsvp-grid select, textarea { width: 100%; padding: 11px 12px; border: 1px solid #d1c4bc; border-radius: 10px; font: inherit; background: var(--bg); }
+    textarea { grid-column: 1 / -1; resize: vertical; }
+    .powered { text-align: center; margin-top: 32px; font-size: 12px; color: var(--muted); }
+    .powered a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    @media (max-width: 600px) { .rsvp-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div id="stateWrap" class="state-wrap">
+    <div class="state-card">
+      <img src="/images/logo.png" alt="Your Invites">
+      <h1 id="stateTitle">Loading Invitation…</h1>
+      <p id="stateMsg">Fetching wedding details securely from Your Invites.</p>
+      <div id="stateActions"></div>
+    </div>
+  </div>
+
+  <iframe id="tplFrame" title="Wedding Invitation"></iframe>
+  <main id="invRoot" class="inv-page" hidden></main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/supabase-client.js"></script>
+  <script>
+    (function () {
+      const DYNAMIC_SLUGS = new Set([
+        'royal-purple', 'emerald-green', 'royal-blue', 'burgundy-royal', 'purple', 'south-indian'
+      ]);
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function getSlug() {
+        const qs = new URLSearchParams(location.search);
+        if (qs.get('slug')) return qs.get('slug').trim();
+        const m = location.pathname.match(/^\/w\/([^/?#]+)/i);
+        if (m && m[1] && m[1].toLowerCase() !== 'index.html') return decodeURIComponent(m[1]);
+        return '';
+      }
+
+      function showState(title, msg, showHomeBtn) {
+        document.getElementById('stateWrap').style.display = 'flex';
+        document.getElementById('stateTitle').textContent = title;
+        document.getElementById('stateMsg').textContent = msg;
+        const act = document.getElementById('stateActions');
+        act.innerHTML = showHomeBtn
+          ? '<a class="btn btn-primary" href="/">Visit Your Invites</a> <a class="btn btn-outline" href="/pricing.html">Activate a Link</a>'
+          : '';
+      }
+
+      function formatDate(d) {
+        if (!d) return '';
+        const dt = new Date(d + 'T12:00:00');
+        if (isNaN(dt)) return d;
+        return dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+      }
+
+      function mapFunctionsForTemplate(fns) {
+        if (!Array.isArray(fns)) return [];
+        return fns.map((f) => {
+          if (Array.isArray(f)) return f;
+          if (f && typeof f === 'object') return [f.name || '', f.date || '', f.time || '', f.venue || ''];
+          return null;
+        }).filter(Boolean);
+      }
+
+      function buildTemplatePayload(row) {
+        const groomParents = row.groom_parents || [row.groom_father, row.groom_mother].filter(Boolean).join(' & ');
+        const brideParents = row.bride_parents || [row.bride_father, row.bride_mother].filter(Boolean).join(' & ');
+        return {
+          id: row.client_ref || '',
+          template: row.template_slug,
+          groom: row.groom || '',
+          bride: row.bride || '',
+          groomFull: row.groom_full || row.groom || '',
+          brideFull: row.bride_full || row.bride || '',
+          groomParents: groomParents || '',
+          brideParents: brideParents || '',
+          weddingDate: row.wedding_date || '',
+          weddingTime: row.wedding_time || '',
+          venue: row.venue || '',
+          city: row.city || '',
+          state: row.state || '',
+          address: row.address || '',
+          mapsUrl: row.maps_url || '',
+          phone: row.rsvp_whatsapp || row.phone || '',
+          functions: mapFunctionsForTemplate(row.functions),
+          photos: Array.isArray(row.photos) ? row.photos : [],
+          countdownTo: row.wedding_date ? (row.wedding_date + 'T19:00:00+05:30') : ''
+        };
+      }
+
+      function renderStandalonePage(row) {
+        const dateStr = formatDate(row.wedding_date);
+        const groomParents = row.groom_parents || [row.groom_father, row.groom_mother].filter(Boolean).join(' & ');
+        const brideParents = row.bride_parents || [row.bride_father, row.bride_mother].filter(Boolean).join(' & ');
+        const fns = Array.isArray(row.functions) ? row.functions : [];
+        const photos = Array.isArray(row.photos) ? row.photos.filter((u) => typeof u === 'string' && /^https?:\/\//.test(u)) : [];
+        const maps = row.maps_url && /^https?:\/\//.test(row.maps_url)
+          ? row.maps_url
+          : (row.venue ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([row.venue, row.address, row.city].filter(Boolean).join(', ')) : '');
+
+        const eventsHtml = fns.length
+          ? fns.map((f) => {
+              const name = Array.isArray(f) ? f[0] : (f.name || '');
+              const dt = Array.isArray(f) ? f[1] : (f.date || '');
+              const tm = Array.isArray(f) ? f[2] : (f.time || '');
+              const vn = Array.isArray(f) ? f[3] : (f.venue || '');
+              if (!name) return '';
+              return `<div class="card"><h2>${esc(name)}</h2>${dt ? `<p class="muted"><strong>${esc(dt)}</strong>${tm ? ' · ' + esc(tm) : ''}</p>` : ''}${vn ? `<p class="muted">${esc(vn)}</p>` : ''}</div>`;
+            }).join('')
+          : '';
+
+        const galleryHtml = photos.length
+          ? `<section class="card" style="margin-top:22px"><h2>Moments Gallery</h2><div class="gallery">${photos.map((u) => `<img src="${esc(u)}" alt="Wedding photo" loading="lazy">`).join('')}</div></section>`
+          : '';
+
+        const rsvpHtml = row.rsvp_enabled !== false
+          ? `<section class="card" style="margin-top:22px">
+              <h2>Confirm Your Attendance (RSVP)</h2>
+              <p class="muted">Kindly let the family know if you will join the celebrations${row.rsvp_deadline ? ' by ' + esc(formatDate(row.rsvp_deadline)) : ''}.</p>
+              <form id="pubRsvpForm" class="rsvp-grid" style="margin-top:12px">
+                <input id="rvName" required placeholder="Your Full Name *">
+                <select id="rvStatus"><option value="Attending">Joyfully Attending</option><option value="Maybe">Maybe / Tentative</option><option value="Not Attending">Unable to Attend</option></select>
+                <input id="rvCount" type="number" min="1" max="30" value="2" placeholder="Guests">
+                <input id="rvPhone" placeholder="Mobile / WhatsApp Number">
+                <textarea id="rvMsg" rows="2" placeholder="Warm wishes for the couple (optional)"></textarea>
+                <button id="rvBtn" type="submit" class="btn btn-primary" style="grid-column:1 / -1">Send RSVP</button>
+              </form>
+              <p id="rvDone" hidden style="color:#1b6e3c;font-weight:600;margin-top:10px;font-size:14px"></p>
+            </section>`
+          : '';
+
+        const root = document.getElementById('invRoot');
+        root.innerHTML = `
+          <section class="hero">
+            <div class="eyebrow">${esc(row.quote_welcome || 'Together With Their Families')}</div>
+            <h1>${esc(row.groom)} &amp; ${esc(row.bride)}</h1>
+            <p class="sub">${esc([dateStr, row.wedding_time, row.city].filter(Boolean).join(' · '))}</p>
+            ${row.quote_main ? `<p class="quote">"${esc(row.quote_main)}"</p>` : ''}
+            <div style="margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+              ${maps ? `<a class="btn btn-gold" href="${esc(maps)}" target="_blank" rel="noopener">Open Google Maps ↗</a>` : ''}
+              <a class="btn btn-outline" href="/templates/${encodeURIComponent(row.template_slug)}/index.html" target="_blank" rel="noopener">View Animated Theme ↗</a>
+            </div>
+          </section>
+
+          <div class="grid">
+            <div class="card">
+              <h2>${esc(row.groom_full || row.groom)}</h2>
+              <p class="muted">${esc(groomParents || 'With blessings of family')}</p>
+              ${row.groom_grand ? `<p class="muted">${esc(row.groom_grand)}</p>` : ''}
+            </div>
+            <div class="card">
+              <h2>${esc(row.bride_full || row.bride)}</h2>
+              <p class="muted">${esc(brideParents || 'With blessings of family')}</p>
+            </div>
+            <div class="card">
+              <h2>Wedding Venue</h2>
+              <p class="muted"><strong>${esc(row.venue || 'Venue details')}</strong></p>
+              <p class="muted">${esc([row.address, row.city, row.state].filter(Boolean).join(', '))}</p>
+              ${row.phone ? `<p class="muted">Contact: ${esc(row.phone)}</p>` : ''}
+            </div>
+          </div>
+
+          ${eventsHtml ? `<h2 style="font-family:Georgia,serif;color:var(--primary);margin:26px 0 10px;font-size:24px">Ceremony Schedule</h2><div class="grid">${eventsHtml}</div>` : ''}
+          ${galleryHtml}
+          ${rsvpHtml}
+          ${row.quote_closing ? `<p style="text-align:center;font-style:italic;color:var(--muted);margin-top:26px">"${esc(row.quote_closing)}"</p>` : ''}
+          <p class="powered">Created with <a href="/">Your Invites</a> · Digital Wedding Invitations</p>
+        `;
+
+        document.getElementById('stateWrap').style.display = 'none';
+        root.hidden = false;
+
+        const form = document.getElementById('pubRsvpForm');
+        if (form && window.WS_DB && window.WS_DB.saveRsvp) {
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('rvBtn');
+            const done = document.getElementById('rvDone');
+            btn.disabled = true;
+            btn.textContent = 'Sending RSVP…';
+            const res = await window.WS_DB.saveRsvp({
+              invitationClientRef: row.client_ref || null,
+              templateSlug: row.template_slug,
+              coupleLabel: row.groom + ' & ' + row.bride,
+              guestName: document.getElementById('rvName').value.trim(),
+              attendance: document.getElementById('rvStatus').value,
+              guestsCount: document.getElementById('rvCount').value,
+              phone: document.getElementById('rvPhone').value.trim(),
+              message: document.getElementById('rvMsg').value.trim()
+            });
+            btn.disabled = false;
+            btn.textContent = 'Send RSVP';
+            done.hidden = false;
+            if (res.ok) {
+              done.style.color = '#1b6e3c';
+              done.textContent = 'Thank you! Your RSVP has been saved for ' + row.groom + ' & ' + row.bride + '.';
+              form.reset();
+            } else {
+              done.style.color = '#8B2438';
+              done.textContent = 'Could not save RSVP right now. Please try again.';
+            }
+          });
+        }
+      }
+
+      async function boot() {
+        const slug = getSlug();
+        if (!slug) {
+          showState('Wedding Invitation Not Found', 'This link looks incomplete. Please check the full wedding URL shared with you.', true);
+          return;
+        }
+        if (!window.WS_DB || !window.WS_DB.getPublishedInvitation) {
+          showState('Temporarily Unavailable', 'Unable to connect right now. Please refresh in a moment.', true);
+          return;
+        }
+
+        const row = await window.WS_DB.getPublishedInvitation(slug);
+        if (!row) {
+          showState(
+            'Invitation Not Active Yet',
+            'This wedding website has not been activated yet or its validity period has ended. If this is your invitation, complete payment to make it live.',
+            true
+          );
+          return;
+        }
+
+        document.title = row.groom + ' & ' + row.bride + ' · Wedding Invitation';
+
+        if (DYNAMIC_SLUGS.has(row.template_slug)) {
+          window.__WS_PUBLIC_DATA__ = buildTemplatePayload(row);
+          const fr = document.getElementById('tplFrame');
+          fr.src = '/templates/' + encodeURIComponent(row.template_slug) + '/index.html?pub=1';
+          fr.style.display = 'block';
+          document.getElementById('stateWrap').style.display = 'none';
+        } else {
+          renderStandalonePage(row);
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

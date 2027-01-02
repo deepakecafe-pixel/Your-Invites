@@ -109,7 +109,7 @@ globalThis.tailwind.config = {
               <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span><span>Free-plan publishing &amp; WhatsApp share</span></li>
             </ul>
           </div>
-          <button type="button" data-plan="Free Plan" data-price="0" data-validity="90" data-vlabel="90 days – Free" class="select-plan w-full rounded-full border border-outline bg-surface text-on-surface py-3 font-label text-label-lg">Continue Free</button>
+          <button type="button" id="freeComingSoonBtn" class="w-full rounded-full border border-outline bg-surface text-on-surface-variant py-3 font-label text-label-lg cursor-not-allowed" disabled>Free Templates Coming Soon</button>
         </div>
 
         <!-- Premium (Selected by Default) -->
@@ -215,13 +215,13 @@ globalThis.tailwind.config = {
               <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">verified_user</span>
               <div>
                 <p class="font-title text-title-md text-on-surface">PayU Secure Checkout</p>
-                <p class="font-label text-label-sm text-on-surface-variant">Server-verified SHA-512 hash · Switches live once PayU keys are added</p>
+                <p class="font-label text-label-sm text-on-surface-variant">Protected by PayU India · Instant live link activation</p>
               </div>
             </div>
             <span class="rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-sm">UPI · Cards · Netbanking</span>
           </div>
 
-          <p id="payuModeBanner" class="text-xs text-on-surface-variant bg-background border border-outline-variant rounded-sm p-3">Enter your billing details below. Until your PayU Merchant Key &amp; Salt secrets are added in Supabase, checkout runs in safe Demo mode (do not enter real card/bank details on demo fallback).</p>
+          <p id="payuModeBanner" class="text-xs text-on-surface-variant bg-background border border-outline-variant rounded-sm p-3">Complete payment securely via PayU (UPI, Cards, Netbanking) to immediately activate and unlock your shareable <strong>/w/</strong> wedding invitation link.</p>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
             <label class="font-label text-label-sm text-on-surface">Full Name<input id="buyerName" type="text" placeholder="Your name" class="mt-1 w-full rounded-sm border-outline bg-surface-container-lowest font-body text-body-md px-3 py-2"></label>
@@ -242,11 +242,14 @@ globalThis.tailwind.config = {
           <div id="paySuccessBox" class="bg-surface-container-lowest border border-success rounded-md p-gutter-md flex flex-col gap-gutter-sm" hidden>
             <div class="flex items-center gap-gutter-sm text-success">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
-              <span id="paySuccessTitle" class="font-title text-title-md">Demo Order Activated!</span>
+              <span id="paySuccessTitle" class="font-title text-title-md">Payment Verified — Your Link Is Live!</span>
             </div>
             <p id="paySuccessDetail" class="font-body text-body-md text-on-surface-variant"></p>
+            <p id="payLiveUrlBox" hidden class="font-label text-label-sm text-primary bg-surface border border-outline-variant rounded-sm px-3 py-2 break-all"></p>
             <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
-              <a id="successPreviewLink" href="invitation-preview.html" class="rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">Preview Invitation</a>
+              <button id="payCopyLiveBtn" hidden type="button" class="rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">Copy Live Link</button>
+              <a id="payWaLiveBtn" hidden href="#" target="_blank" rel="noopener" class="rounded-full bg-success text-on-success px-gutter-md py-2 font-label text-label-sm">Share on WhatsApp</a>
+              <a id="successPreviewLink" href="invitation-preview.html" class="rounded-full border border-outline bg-surface text-on-surface px-gutter-md py-2 font-label text-label-sm">Open Wedding Website</a>
               <a href="dashboard.html" class="rounded-full border border-outline bg-surface text-on-surface px-gutter-md py-2 font-label text-label-sm">Go to Dashboard</a>
             </div>
           </div>
@@ -299,8 +302,32 @@ globalThis.tailwind.config = {
         const txnid = params.get('txnid') || '';
         const payid = params.get('payid') || '';
         document.getElementById('paySuccessTitle').textContent = 'Payment Verified via PayU!';
-        document.getElementById('paySuccessDetail').textContent = 'Transaction ID: ' + txnid + (payid ? ' · PayU ID: ' + payid : '') + ' · Your wedding website is active.';
+        document.getElementById('paySuccessDetail').textContent = 'Transaction ID: ' + txnid + (payid ? ' · PayU ID: ' + payid : '') + ' · Verifying your live link…';
         document.getElementById('paySuccessBox').hidden = false;
+        if (window.WS_DB && window.WS_DB.getOrderPublicStatus && txnid) {
+          window.WS_DB.getOrderPublicStatus(txnid).then((info) => {
+            if (info && info.is_paid && info.slug) {
+              const liveUrl = 'https://yourinvites.in/w/' + info.slug;
+              const urlBox = document.getElementById('payLiveUrlBox');
+              const copyBtn = document.getElementById('payCopyLiveBtn');
+              const waBtn = document.getElementById('payWaLiveBtn');
+              const openBtn = document.getElementById('successPreviewLink');
+              urlBox.textContent = liveUrl;
+              urlBox.hidden = false;
+              copyBtn.hidden = false;
+              waBtn.hidden = false;
+              waBtn.href = 'https://wa.me/?text=' + encodeURIComponent('You are warmly invited to our wedding! ' + liveUrl);
+              openBtn.href = liveUrl;
+              openBtn.target = '_blank';
+              document.getElementById('paySuccessDetail').textContent = 'Transaction ID: ' + txnid + (payid ? ' · PayU ID: ' + payid : '') + ' · Your wedding website is LIVE!';
+              copyBtn.addEventListener('click', () => {
+                if (navigator.clipboard) navigator.clipboard.writeText(liveUrl).catch(() => {});
+                copyBtn.textContent = 'Copied!';
+                setTimeout(() => { copyBtn.textContent = 'Copy Live Link'; }, 2000);
+              });
+            }
+          }).catch(() => {});
+        }
       } else if (payuStatus === 'failed' || payuStatus === 'error') {
         const reason = params.get('reason') || 'Please try again.';
         document.getElementById('payFailDetail').textContent = 'Reference: ' + (params.get('txnid') || 'N/A') + ' · Reason: ' + reason;
@@ -428,7 +455,7 @@ globalThis.tailwind.config = {
           form.submit();
         }
 
-        // Paid plans call the live PayU Edge Function first; falls back cleanly to Demo mode until PayU secrets are configured
+        // Paid plans call the live PayU Edge Function (no fake Demo activation)
         if (total > 0 && window.WS_DB) {
           try {
             const createRes = await fetch(window.WS_DB.url + '/functions/v1/payu-create-order', {
@@ -452,32 +479,21 @@ globalThis.tailwind.config = {
               submitPayuForm(orderData.action_url, orderData.fields);
               return;
             }
+            payBtn.disabled = false;
+            document.getElementById('payFailDetail').textContent = orderData.error || 'Could not start PayU payment. Please try again.';
+            document.getElementById('payFailBox').hidden = false;
+            return;
           } catch (_) {
-            // Fall through to demo mode if PayU secrets aren't set yet
+            payBtn.disabled = false;
+            document.getElementById('payFailDetail').textContent = 'Network error while starting PayU checkout. Please try again.';
+            document.getElementById('payFailBox').hidden = false;
+            return;
           }
         }
 
-        // Demo / Free fallback path
-        let cloudNote = '';
-        if (window.WS_DB && window.WS_DB.savePaymentOrder) {
-          const res = await window.WS_DB.savePaymentOrder({
-            orderRef: payId,
-            invitationClientRef: curInv ? curInv.id : null,
-            couple: coupleLabel,
-            plan: selectedPlan,
-            validity,
-            validityLabel,
-            paymentMethod: total === 0 ? 'FREE' : 'PAYU_DEMO',
-            couponCode,
-            amountInr: total,
-            status: total === 0 ? 'free_active' : 'demo_captured',
-            expiresAt
-          });
-          cloudNote = res.ok ? ' · Saved in Supabase' : '';
-        }
-
         payBtn.disabled = false;
-        finalizeSuccess(payId, selectedPlan + ' Activated (' + (total === 0 ? 'Free Plan' : 'Demo Mode') + cloudNote + ')!', false);
+        document.getElementById('payFailDetail').textContent = 'Please select a ₹999+ plan to activate your wedding website link.';
+        document.getElementById('payFailBox').hidden = false;
       });
 
       updateSummary();

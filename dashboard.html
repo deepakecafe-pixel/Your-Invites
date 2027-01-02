@@ -382,6 +382,38 @@ globalThis.tailwind.config = {
       document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.goto)));
 
       let activeCopyUrl = 'https://yourinvites.in/w/your-wedding';
+      const liveStatusMap = {};
+
+      function showDashPayLock(url, tpl, invId) {
+        let m = document.getElementById('dashPayLockModal');
+        if (!m) {
+          m = document.createElement('div');
+          m.id = 'dashPayLockModal';
+          m.className = 'fixed inset-0 z-50 bg-ink-dark/70 flex items-center justify-center p-4';
+          m.setAttribute('role', 'dialog');
+          m.setAttribute('aria-modal', 'true');
+          m.innerHTML = `
+            <div class="bg-background text-on-background border border-outline-variant rounded-xl max-w-md w-full p-6 shadow-xl flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-4">
+                <h3 class="font-headline text-title-lg text-primary">Activate Your Wedding Link</h3>
+                <button type="button" id="dplClose" aria-label="Close" class="rounded-full border border-outline px-2.5 py-1 font-label text-label-sm">✕</button>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant">Please complete payment first (₹999+) to activate your live wedding URL and unlock <strong>Copy Link</strong> &amp; <strong>Share on WhatsApp</strong>.</p>
+              <p id="dplUrl" class="font-label text-label-sm text-primary bg-surface border border-outline-variant rounded-sm px-3 py-2 break-all"></p>
+              <div class="flex flex-wrap gap-2">
+                <a id="dplCta" href="pricing.html" class="rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-sm">Pay &amp; Activate Link (₹999+) →</a>
+                <button type="button" id="dplCancel" class="rounded-full border border-outline px-4 py-2.5 font-label text-label-sm">Close</button>
+              </div>
+            </div>`;
+          document.body.appendChild(m);
+          m.querySelector('#dplClose').addEventListener('click', () => { m.hidden = true; });
+          m.querySelector('#dplCancel').addEventListener('click', () => { m.hidden = true; });
+          m.addEventListener('click', (ev) => { if (ev.target === m) m.hidden = true; });
+        }
+        m.querySelector('#dplUrl').textContent = url;
+        m.querySelector('#dplCta').href = 'pricing.html?tpl=' + encodeURIComponent(tpl || 'royal-purple') + (invId ? '&id=' + encodeURIComponent(invId) : '');
+        m.hidden = false;
+      }
 
       function renderAll() {
         const all = readJson('ws_invitations', []).filter((x) => x && typeof x === 'object');
@@ -439,7 +471,7 @@ globalThis.tailwind.config = {
                   <a href="invitation-preview.html?id=${encodeURIComponent(inv.id || '')}" class="rounded-full border border-outline bg-background px-3 py-1.5 font-label text-label-sm">Preview</a>
                   <button type="button" data-toggle-pub="${id}" class="rounded-full border border-primary text-primary px-3 py-1.5 font-label text-label-sm">${isPub ? 'Unpublish' : 'Publish'}</button>
                   <button type="button" data-copy-url="${esc(url)}" class="rounded-full border border-outline bg-background px-3 py-1.5 font-label text-label-sm">Copy Link</button>
-                  <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" class="rounded-full bg-secondary text-on-secondary px-3 py-1.5 font-label text-label-sm">WhatsApp</a>
+                  <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" data-wa-inv="${id}" data-wa-url="${esc(url)}" class="rounded-full bg-secondary text-on-secondary px-3 py-1.5 font-label text-label-sm">WhatsApp</a>
                   <a href="pricing.html?tpl=${encodeURIComponent(validTpl)}&id=${encodeURIComponent(inv.id || '')}" class="rounded-full bg-primary text-on-primary px-3 py-1.5 font-label text-label-sm">Upgrade</a>
                   <button type="button" data-del-inv="${id}" class="rounded-full border border-error text-error px-3 py-1.5 font-label text-label-sm">Delete</button>
                 </div>
@@ -454,7 +486,7 @@ globalThis.tailwind.config = {
           payEl.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">No payments recorded yet. When you upgrade to a Premium or Concierge plan, your PayU receipt will appear here.</p>';
         } else {
           payEl.innerHTML = '<table class="w-full text-left border-collapse"><thead><tr class="border-b border-outline-variant font-label text-label-sm text-on-surface-variant"><th class="py-2 pr-4">Payment ID</th><th class="py-2 pr-4">Plan &amp; Validity</th><th class="py-2 pr-4">Amount</th><th class="py-2 pr-4">Date</th><th class="py-2">Status</th></tr></thead><tbody class="divide-y divide-outline-variant font-body text-body-md">' +
-            payments.slice().reverse().map((p) => `<tr><td class="py-2.5 pr-4 font-label text-label-sm">${esc(p.id)}</td><td class="py-2.5 pr-4">${esc(p.plan)} (${esc(p.validityLabel || p.validity || '')})</td><td class="py-2.5 pr-4 tabular-nums">₹${Number(p.amount || 0).toLocaleString('en-IN')}</td><td class="py-2.5 pr-4">${esc(p.date ? new Date(p.date).toLocaleDateString('en-IN') : '')}</td><td class="py-2.5"><span class="rounded-full bg-success text-on-success px-2.5 py-0.5 font-label text-label-sm">${esc(p.status || 'Captured (Demo)')}</span></td></tr>`).join('') +
+            payments.slice().reverse().map((p) => `<tr><td class="py-2.5 pr-4 font-label text-label-sm">${esc(p.id)}</td><td class="py-2.5 pr-4">${esc(p.plan)} (${esc(p.validityLabel || p.validity || '')})</td><td class="py-2.5 pr-4 tabular-nums">₹${Number(p.amount || 0).toLocaleString('en-IN')}</td><td class="py-2.5 pr-4">${esc(p.date ? new Date(p.date).toLocaleDateString('en-IN') : '')}</td><td class="py-2.5"><span class="rounded-full bg-success text-on-success px-2.5 py-0.5 font-label text-label-sm">${esc(p.status || 'Paid')}</span></td></tr>`).join('') +
             '</tbody></table>';
         }
 
@@ -475,13 +507,27 @@ globalThis.tailwind.config = {
       }
 
       document.getElementById('invitationsList').addEventListener('click', (e) => {
+        const waLink = e.target.closest('[data-wa-inv]');
+        if (waLink) {
+          const invId = waLink.dataset.waInv;
+          if (!liveStatusMap[invId]) {
+            e.preventDefault();
+            const invObj = readJson('ws_invitations', []).find((x) => x && String(x.id) === String(invId));
+            showDashPayLock(waLink.dataset.waUrl || '', invObj ? invObj.template : 'royal-purple', invId);
+            return;
+          }
+        }
         const pubBtn = e.target.closest('[data-toggle-pub]');
         if (pubBtn) {
           const id = pubBtn.dataset.togglePub;
           const all = readJson('ws_invitations', []);
           const item = all.find((x) => x && String(x.id) === String(id));
+          if (item && !liveStatusMap[id]) {
+            showDashPayLock('https://yourinvites.in/w/' + makeSlug(item), item.template || 'royal-purple', id);
+            return;
+          }
           if (item) {
-            item.status = /Published/i.test(item.status || '') ? 'Draft' : 'Published (Demo)';
+            item.status = /Published/i.test(item.status || '') ? 'Draft' : 'Published';
             writeJson('ws_invitations', all);
             renderAll();
           }
@@ -490,6 +536,15 @@ globalThis.tailwind.config = {
         const copyBtn = e.target.closest('[data-copy-url]');
         if (copyBtn) {
           const u = copyBtn.dataset.copyUrl;
+          const card = copyBtn.closest('article');
+          const idEl = card ? card.querySelector('[data-del-inv]') : null;
+          const invId = idEl ? idEl.dataset.delInv : '';
+          const invObj = readJson('ws_invitations', []).find((x) => x && String(x.id) === String(invId));
+          const isLive = Boolean(liveStatusMap[invId]);
+          if (!isLive) {
+            showDashPayLock(u, invObj ? invObj.template : 'royal-purple', invId);
+            return;
+          }
           if (navigator.clipboard) navigator.clipboard.writeText(u).catch(() => {});
           copyBtn.textContent = 'Copied!';
           setTimeout(() => { copyBtn.textContent = 'Copy Link'; }, 1800);
@@ -528,11 +583,48 @@ globalThis.tailwind.config = {
       });
 
       document.getElementById('dashCopyBtn').addEventListener('click', () => {
+        const all = readJson('ws_invitations', []).filter((x) => x && typeof x === 'object');
+        const primary = all[all.length - 1] || readJson('ws_wedding_data', null);
+        const primaryId = primary && primary.id ? String(primary.id) : '';
+        if (!primaryId || !liveStatusMap[primaryId]) {
+          showDashPayLock(activeCopyUrl, primary ? primary.template : 'royal-purple', primaryId);
+          return;
+        }
         const btn = document.getElementById('dashCopyBtn');
         if (navigator.clipboard) navigator.clipboard.writeText(activeCopyUrl).catch(() => {});
         btn.textContent = 'Copied!';
         setTimeout(() => { btn.textContent = 'Copy Link'; }, 1800);
       });
+
+      document.getElementById('dashWaBtn').addEventListener('click', (e) => {
+        const all = readJson('ws_invitations', []).filter((x) => x && typeof x === 'object');
+        const primary = all[all.length - 1] || readJson('ws_wedding_data', null);
+        const primaryId = primary && primary.id ? String(primary.id) : '';
+        if (!primaryId || !liveStatusMap[primaryId]) {
+          e.preventDefault();
+          showDashPayLock(activeCopyUrl, primary ? primary.template : 'royal-purple', primaryId);
+        }
+      });
+
+      // Verify real Supabase paid status for saved invitations
+      if (window.WS_DB && window.WS_DB.checkInvitationStatus) {
+        const allCheck = readJson('ws_invitations', []).filter((x) => x && x.id);
+        Promise.all(allCheck.map(async (inv) => {
+          const st = await window.WS_DB.checkInvitationStatus(inv.id);
+          if (st && st.is_live) {
+            liveStatusMap[String(inv.id)] = true;
+            inv.status = 'Published';
+            if (st.plan) inv.plan = st.plan;
+            if (st.expires_at) inv.expiresAt = st.expires_at;
+          } else {
+            liveStatusMap[String(inv.id)] = false;
+            if (/Published/i.test(inv.status || '')) inv.status = 'Draft (Unpaid)';
+          }
+        })).then(() => {
+          writeJson('ws_invitations', allCheck);
+          renderAll();
+        }).catch(() => {});
+      }
 
       // Account settings
       const acc = readJson('ws_account', {});

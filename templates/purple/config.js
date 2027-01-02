@@ -22,7 +22,7 @@ const C = (() => {
   const merged = { ...DEFAULT_WEDDING };
   try {
     const WS_PARAMS = new URLSearchParams(location.search);
-  const WS_DATA = WS_PARAMS.get("custom") === "1" ? JSON.parse(localStorage.getItem("ws_wedding_data") || "{}") : null;
+  const WS_DATA = WS_PARAMS.get("pub") === "1" ? (window.parent && window.parent.__WS_PUBLIC_DATA__ ? window.parent.__WS_PUBLIC_DATA__ : null) : (WS_PARAMS.get("custom") === "1" ? JSON.parse(localStorage.getItem("ws_wedding_data") || "{}") : null);
     if (WS_DATA && typeof WS_DATA === "object") {
       Object.keys(WS_DATA).forEach((k) => {
         const v = WS_DATA[k];

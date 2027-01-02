@@ -123,8 +123,7 @@
 
     const slug = makeSlug(groom, bride);
     const uploadedUrls = await uploadDraftPhotos(data.photos, slug);
-    const rawStatus = String(data.status || 'draft').toLowerCase();
-    const status = rawStatus.includes('publish') ? 'published_demo' : 'draft';
+    const status = 'draft';
 
     const row = {
       client_ref: data.id ? String(data.id).slice(0, 120) : null,
@@ -171,7 +170,7 @@
 
     const { error } = await sb.from('invitations').insert([row]);
     if (error) return { ok: false, error: error.message };
-    return { ok: true, photos: uploadedUrls };
+    return { ok: true, photos: uploadedUrls, slug };
   }
 
   async function saveRsvp(payload) {
@@ -243,6 +242,27 @@
     return error || !Array.isArray(data) ? [] : data;
   }
 
+  async function getPublishedInvitation(slug) {
+    const sb = getClient();
+    if (!sb || !slug) return null;
+    const { data, error } = await sb.rpc('get_published_invitation', { p_slug: String(slug).trim() });
+    return error || !data ? null : data;
+  }
+
+  async function checkInvitationStatus(clientRef) {
+    const sb = getClient();
+    if (!sb || !clientRef) return { found: false, status: 'draft', is_live: false };
+    const { data, error } = await sb.rpc('check_invitation_status', { p_client_ref: String(clientRef).trim() });
+    return error || !data ? { found: false, status: 'draft', is_live: false } : data;
+  }
+
+  async function getOrderPublicStatus(txnid) {
+    const sb = getClient();
+    if (!sb || !txnid) return { found: false, status: 'unknown', is_paid: false };
+    const { data, error } = await sb.rpc('get_order_public_status', { p_txnid: String(txnid).trim() });
+    return error || !data ? { found: false, status: 'unknown', is_paid: false } : data;
+  }
+
   window.WS_DB = {
     url: SUPABASE_URL,
     publishableKey: SUPABASE_PUBLISHABLE_KEY,
@@ -253,6 +273,9 @@
     saveRsvp,
     savePaymentOrder,
     loadApprovedReviews,
-    loadTemplates
+    loadTemplates,
+    getPublishedInvitation,
+    checkInvitationStatus,
+    getOrderPublicStatus
   };
 })();

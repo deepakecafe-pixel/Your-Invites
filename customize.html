@@ -414,17 +414,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span>Publish My Wedding Website</span>
           </button>
 
-          <!-- Share Card (shown after Publish) -->
+          <!-- Share Card (shown after Save/Publish) -->
           <div id="publishedCard" hidden class="bg-primary-container border border-primary rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-            <p class="font-title text-title-md text-on-primary-container">Congratulations! Your Wedding Website Is Live.</p>
+            <p id="publishedCardTitle" class="font-title text-title-md text-on-primary-container">Draft Saved — Complete Payment to Go Live</p>
+            <p id="publishedCardNote" class="font-body text-body-md text-on-surface-variant">Your personalized wedding link is reserved below. Complete PayU payment (₹999+) to activate it for guests and unlock Copy Link &amp; WhatsApp sharing.</p>
             <p id="publishedUrlText" class="font-label text-label-sm text-on-primary-container bg-background px-3 py-2 rounded-sm border border-outline-variant">https://yourinvites.in/w/aarav-meera</p>
             <div class="flex flex-wrap gap-gutter-sm">
               <button id="copyUrlBtn" type="button" class="rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">Copy Link</button>
               <a id="waShareBtn" href="https://wa.me/?text=We%20invite%20you%20to%20our%20wedding!%20https%3A%2F%2Fyourinvites.in%2Fw%2Faarav-meera" target="_blank" rel="noopener" class="rounded-full bg-success text-on-success px-gutter-md py-2 font-label text-label-sm">Share on WhatsApp</a>
-              <a id="openPreviewBtn" href="invitation-preview.html" class="rounded-full border border-outline bg-background text-on-surface px-gutter-md py-2 font-label text-label-sm">Open Wedding Website</a>
+              <a id="openPreviewBtn" href="invitation-preview.html" class="rounded-full border border-outline bg-background text-on-surface px-gutter-md py-2 font-label text-label-sm">Preview My Draft</a>
+              <a id="openLiveBtn" hidden href="https://yourinvites.in/w/aarav-meera" target="_blank" rel="noopener" class="rounded-full border border-primary bg-background text-primary px-gutter-md py-2 font-label text-label-sm">Open Live Website ↗</a>
               <a id="openRealTemplateBtn" href="templates/royal-purple/index.html?custom=1" target="_blank" rel="noopener" class="rounded-full border border-outline bg-background text-on-surface px-gutter-md py-2 font-label text-label-sm">Open Full Template ↗</a>
-              <a id="choosePlanBtn" href="pricing.html?tpl=royal-purple" class="rounded-full bg-secondary text-on-secondary px-gutter-md py-2 font-label text-label-sm">Choose Plan &amp; Validity (₹999+)</a>
+              <a id="choosePlanBtn" href="pricing.html?tpl=royal-purple" class="rounded-full bg-secondary text-on-secondary px-gutter-md py-2 font-label text-label-sm">Pay &amp; Activate Link (₹999+)</a>
               <a href="dashboard.html" class="rounded-full border border-outline bg-background text-on-surface px-gutter-md py-2 font-label text-label-sm">Customer Dashboard</a>
+            </div>
+          </div>
+
+          <!-- Payment Required Popup -->
+          <div id="payLockModal" hidden class="fixed inset-0 z-50 bg-ink-dark/70 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="payLockTitle">
+            <div class="bg-background text-on-background border border-outline-variant rounded-xl max-w-md w-full p-6 shadow-xl flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-4">
+                <h3 id="payLockTitle" class="font-headline text-title-lg text-primary">Activate Your Wedding Link</h3>
+                <button type="button" id="payLockClose" aria-label="Close" class="rounded-full border border-outline px-2.5 py-1 font-label text-label-sm hover:bg-surface">✕</button>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant">Please complete payment first (₹999+) to activate your shareable wedding link and unlock <strong>Copy Link</strong> &amp; <strong>Share on WhatsApp</strong>.</p>
+              <p id="payLockUrl" class="font-label text-label-sm text-primary bg-surface border border-outline-variant rounded-sm px-3 py-2 break-all"></p>
+              <div class="flex flex-wrap gap-2">
+                <a id="payLockCta" href="pricing.html" class="rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-sm">Pay &amp; Activate Link (₹999+) →</a>
+                <button type="button" id="payLockCancel" class="rounded-full border border-outline px-4 py-2.5 font-label text-label-sm">Close</button>
+              </div>
             </div>
           </div>
         </div>
@@ -976,24 +994,84 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       });
 
+      let isInvitationLive = false;
+
+      function openPayLockModal() {
+        const pubUrl = document.getElementById('publishedUrlText').textContent;
+        const planHref = document.getElementById('choosePlanBtn').href;
+        const m = document.getElementById('payLockModal');
+        document.getElementById('payLockUrl').textContent = pubUrl;
+        document.getElementById('payLockCta').href = planHref;
+        m.hidden = false;
+      }
+
+      const payLockModal = document.getElementById('payLockModal');
+      if (payLockModal) {
+        document.getElementById('payLockClose').addEventListener('click', () => { payLockModal.hidden = true; });
+        document.getElementById('payLockCancel').addEventListener('click', () => { payLockModal.hidden = true; });
+        payLockModal.addEventListener('click', (e) => { if (e.target === payLockModal) payLockModal.hidden = true; });
+      }
+
+      function applyLiveCardState(live, slug) {
+        isInvitationLive = Boolean(live);
+        const titleEl = document.getElementById('publishedCardTitle');
+        const noteEl = document.getElementById('publishedCardNote');
+        const openLiveBtn = document.getElementById('openLiveBtn');
+        const planBtn = document.getElementById('choosePlanBtn');
+        const url = slug ? ('https://yourinvites.in/w/' + slug) : document.getElementById('publishedUrlText').textContent;
+        if (slug) document.getElementById('publishedUrlText').textContent = url;
+        if (isInvitationLive) {
+          if (titleEl) titleEl.textContent = 'Congratulations! Your Wedding Website Is Live.';
+          if (noteEl) noteEl.textContent = 'Your payment is verified! Share your link anywhere on WhatsApp or open it directly.';
+          if (openLiveBtn) { openLiveBtn.href = url; openLiveBtn.hidden = false; }
+          if (planBtn) planBtn.textContent = 'Extend / Upgrade Plan';
+        } else {
+          if (titleEl) titleEl.textContent = 'Draft Saved — Complete Payment to Go Live';
+          if (noteEl) noteEl.textContent = 'Your personalized wedding link is reserved below. Complete PayU payment (₹999+) to activate it for guests and unlock Copy Link & WhatsApp sharing.';
+          if (openLiveBtn) openLiveBtn.hidden = true;
+          if (planBtn) planBtn.textContent = 'Pay & Activate Link (₹999+)';
+        }
+      }
+
       document.getElementById('publishBtn').addEventListener('click', async () => {
-        const saved = persistWeddingData('Published (Demo)', true);
+        const saved = persistWeddingData('Draft', true);
         if (!saved) return;
         const openBtn = document.getElementById('openPreviewBtn');
         if (openBtn) openBtn.href = 'invitation-preview.html?id=' + encodeURIComponent(saved.id);
         const planBtn = document.getElementById('choosePlanBtn');
         if (planBtn) planBtn.href = 'pricing.html?tpl=' + encodeURIComponent(activeTpl) + '&id=' + encodeURIComponent(saved.id);
+        applyLiveCardState(false, null);
         document.getElementById('publishedCard').hidden = false;
-        showToast('Publishing to Supabase…');
+        showToast('Saving your invitation draft…');
         if (window.WS_DB && window.WS_DB.saveInvitation) {
-          const res = await window.WS_DB.saveInvitation(saved, 'customize.html');
-          showToast(res.ok ? 'Saved & published to Supabase!' : 'Saved locally (cloud sync pending)', !res.ok);
+          const statusCheck = window.WS_DB.checkInvitationStatus
+            ? await window.WS_DB.checkInvitationStatus(saved.id)
+            : { is_live: false };
+          if (statusCheck && statusCheck.is_live) {
+            applyLiveCardState(true, statusCheck.slug);
+            showToast('Your wedding website is live!');
+          } else {
+            const res = await window.WS_DB.saveInvitation(saved, 'customize.html');
+            applyLiveCardState(false, res && res.slug ? res.slug : null);
+            showToast(res.ok ? 'Draft saved! Complete payment to activate your link.' : 'Saved locally (cloud sync pending)', !res.ok);
+          }
         } else {
-          showToast('Demo published locally');
+          showToast('Complete payment to activate your wedding link.');
+        }
+      });
+
+      document.getElementById('waShareBtn').addEventListener('click', (e) => {
+        if (!isInvitationLive) {
+          e.preventDefault();
+          openPayLockModal();
         }
       });
 
       document.getElementById('copyUrlBtn').addEventListener('click', () => {
+        if (!isInvitationLive) {
+          openPayLockModal();
+          return;
+        }
         const btn = document.getElementById('copyUrlBtn');
         const url = document.getElementById('publishedUrlText').textContent;
         const markCopied = () => {
