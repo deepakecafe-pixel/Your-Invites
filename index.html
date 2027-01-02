@@ -910,7 +910,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="customize.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Invitation Builder</a>
           <a href="pricing.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Pricing &amp; Checkout</a>
           <a href="dashboard.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Customer Dashboard</a>
-          <a href="admin.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Admin Panel</a>
         </div>
         <div class="flex flex-col gap-gutter-xs">
           <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary mb-gutter-xs">Legal</span>
@@ -1070,46 +1069,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Wire placeholder header/footer anchor links to a lightweight modal so there are no dead clicks.
       const INFO_MODAL_COPY = {
-        '#login': {
-          title: 'Customer & Admin Dashboards (Demo)',
-          body: 'Secure user authentication connects in the backend phase (Cloudflare Workers + D1). You can test your Customer Dashboard, Quick Creator, or Admin Panel right now using local browser storage.',
-          actions: [
-            { label: 'Customer Dashboard', href: 'dashboard.html', primary: true },
-            { label: 'Admin Panel', href: 'admin.html', primary: false },
-            { label: 'Pricing & PayU', href: 'pricing.html', primary: false }
-          ]
-        },
         '#about': {
           title: 'About Your Invites',
           body: 'Your Invites creates mobile-first digital wedding invitations for Indian celebrations—complete with animated reveals, ceremony schedules, countdowns, photo galleries, maps, and WhatsApp RSVP.'
         },
         '#contact': {
           title: 'Contact Us',
-          body: 'Your Invites · Indore, Madhya Pradesh, India. Live support email and official WhatsApp concierge links can be connected here before production launch.'
+          body: 'Your Invites · Indore, Madhya Pradesh, India. Send us an inquiry below and our team will get back to you shortly.'
         },
         '#privacy': {
-          title: 'Privacy Policy (Preview)',
-          body: 'In this frontend demo, invitation drafts and uploaded photos stay locally in your browser (localStorage) and are not sent to any server.'
+          title: 'Privacy Policy',
+          body: 'Your Invites stores only the invitation details, RSVP responses, and account information needed to create, publish, and support your wedding website. Payments are processed securely through PayU — card, UPI, and bank details are never stored on our servers.'
         },
         '#terms': {
-          title: 'Terms & Conditions (Preview)',
-          body: 'This build is a demo preview and should not be used to collect live payments or sensitive customer data until the backend is connected.'
+          title: 'Terms & Conditions',
+          body: 'By creating an invitation or purchasing a plan on Your Invites, you agree to provide accurate event details and use only photos you have permission to share. Paid plans remain active for the selected validity period (90 days, 365 days, or Forever).'
         },
         '#refund': {
-          title: 'Refund Policy (Preview)',
-          body: 'Online payments are not active in this frontend-only preview. Final refund terms will apply once checkout is enabled.'
+          title: 'Refund Policy',
+          body: 'Because digital invitation websites are customized and activated immediately upon payment, completed orders are generally non-refundable. If a payment is debited without activation, contact us with your transaction ID and we will resolve or refund it promptly.'
         },
         '#instagram': {
           title: 'Instagram',
-          body: 'Connect your official Your Invites Instagram profile URL here before launch.'
+          body: 'Follow Your Invites on Instagram for new wedding invitation templates and real couple inspiration.'
         },
         '#pinterest': {
           title: 'Pinterest',
-          body: 'Connect your official Your Invites Pinterest board URL here before launch.'
+          body: 'Browse Your Invites mood boards and Indian wedding invitation themes on Pinterest.'
         },
         '#whatsapp': {
           title: 'WhatsApp Concierge',
-          body: 'Connect your official business WhatsApp number (https://wa.me/91...) here before launch.'
+          body: 'Need help customizing your invitation? Send us an inquiry below and our team in Indore will connect with you on WhatsApp.'
         }
       };
 
@@ -1139,6 +1129,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <button id="inqSubmitBtn" type="submit" class="rounded-full bg-primary text-on-primary py-2.5 px-5 font-label text-label-sm">Send Inquiry</button>
             <p id="inqStatus" hidden class="font-label text-label-sm"></p>
           </form>
+          <div id="wsAuthBox" hidden class="flex flex-col gap-3 pt-1">
+            <div id="wsAuthSignedOut" class="flex flex-col gap-3">
+              <div class="grid grid-cols-2 gap-1 rounded-full bg-surface border border-outline-variant p-1" role="tablist">
+                <button type="button" id="authTabLogin" class="rounded-full bg-primary text-on-primary py-2 font-label text-label-sm transition-colors">Log In</button>
+                <button type="button" id="authTabSignup" class="rounded-full text-on-surface-variant py-2 font-label text-label-sm transition-colors">Create Account</button>
+              </div>
+              <form id="wsAuthForm" class="flex flex-col gap-3">
+                <input id="authFullName" hidden type="text" placeholder="Full Name *" autocomplete="name" class="rounded-sm border border-outline bg-surface px-3 py-2 font-body text-body-md">
+                <input id="authEmail" required type="email" placeholder="Email Address *" autocomplete="email" class="rounded-sm border border-outline bg-surface px-3 py-2 font-body text-body-md">
+                <input id="authPassword" required type="password" minlength="6" placeholder="Password (min. 6 characters) *" autocomplete="current-password" class="rounded-sm border border-outline bg-surface px-3 py-2 font-body text-body-md">
+                <button id="authSubmitBtn" type="submit" class="rounded-full bg-primary text-on-primary py-2.5 px-5 font-label text-label-sm">Log In</button>
+                <button id="authForgotBtn" type="button" class="text-left font-label text-label-sm text-primary underline w-fit">Forgot password?</button>
+              </form>
+              <p id="authStatus" hidden class="font-label text-label-sm"></p>
+              <div class="flex flex-wrap gap-2 pt-2 border-t border-outline-variant">
+                <a href="dashboard.html" class="rounded-full border border-outline bg-surface-container-lowest text-on-surface px-4 py-2 font-label text-label-sm">Customer Dashboard</a>
+                <a href="customize.html" class="rounded-full border border-outline bg-surface-container-lowest text-on-surface px-4 py-2 font-label text-label-sm">Create Invitation</a>
+                <a href="pricing.html" class="rounded-full border border-outline bg-surface-container-lowest text-on-surface px-4 py-2 font-label text-label-sm">Pricing &amp; Checkout</a>
+              </div>
+            </div>
+            <div id="wsAuthSignedIn" hidden class="flex flex-col gap-3">
+              <div class="rounded-md border border-outline-variant bg-surface p-3">
+                <p id="authSignedInName" class="font-title text-title-md text-on-surface"></p>
+                <p id="authSignedInEmail" class="font-label text-label-sm text-on-surface-variant"></p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <a href="dashboard.html" class="rounded-full bg-primary text-on-primary px-4 py-2 font-label text-label-sm">Customer Dashboard</a>
+                <a href="customize.html" class="rounded-full border border-outline bg-surface-container-lowest text-on-surface px-4 py-2 font-label text-label-sm">Create Your Invitation</a>
+                <a href="pricing.html" class="rounded-full border border-outline bg-surface-container-lowest text-on-surface px-4 py-2 font-label text-label-sm">Pricing &amp; Checkout</a>
+              </div>
+              <button id="authSignOutBtn" type="button" class="rounded-full border border-outline text-on-surface-variant hover:text-primary px-4 py-2 font-label text-label-sm w-fit">Sign Out</button>
+            </div>
+          </div>
           <div id="wsInfoActions" class="flex flex-wrap gap-2"></div>
         </div>
       `;
@@ -1181,6 +1204,180 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       });
 
+      const authBox = modal.querySelector('#wsAuthBox');
+      const authSignedOut = modal.querySelector('#wsAuthSignedOut');
+      const authSignedIn = modal.querySelector('#wsAuthSignedIn');
+      const authTabLogin = modal.querySelector('#authTabLogin');
+      const authTabSignup = modal.querySelector('#authTabSignup');
+      const authFullName = modal.querySelector('#authFullName');
+      const authEmail = modal.querySelector('#authEmail');
+      const authPassword = modal.querySelector('#authPassword');
+      const authSubmitBtn = modal.querySelector('#authSubmitBtn');
+      const authForgotBtn = modal.querySelector('#authForgotBtn');
+      const authStatus = modal.querySelector('#authStatus');
+      const authSignOutBtn = modal.querySelector('#authSignOutBtn');
+      const loginLinks = document.querySelectorAll('a[href="#login"]');
+      let authMode = 'login';
+      let currentUser = null;
+
+      function setAuthMode(mode) {
+        authMode = mode;
+        const isSignup = mode === 'signup';
+        authTabLogin.className = !isSignup
+          ? 'rounded-full bg-primary text-on-primary py-2 font-label text-label-sm transition-colors'
+          : 'rounded-full text-on-surface-variant py-2 font-label text-label-sm transition-colors';
+        authTabSignup.className = isSignup
+          ? 'rounded-full bg-primary text-on-primary py-2 font-label text-label-sm transition-colors'
+          : 'rounded-full text-on-surface-variant py-2 font-label text-label-sm transition-colors';
+        authFullName.hidden = !isSignup;
+        authFullName.required = isSignup;
+        authPassword.autocomplete = isSignup ? 'new-password' : 'current-password';
+        authSubmitBtn.textContent = isSignup ? 'Create Account' : 'Log In';
+        authForgotBtn.hidden = isSignup;
+        authStatus.hidden = true;
+      }
+
+      function applyUserUI(user) {
+        currentUser = user || null;
+        if (currentUser) {
+          const fullName = (currentUser.user_metadata && currentUser.user_metadata.full_name) || '';
+          const firstName = fullName.trim().split(/\s+/)[0] || 'My Account';
+          loginLinks.forEach((a) => { a.textContent = firstName; });
+          modal.querySelector('#authSignedInName').textContent = fullName || 'Welcome back!';
+          modal.querySelector('#authSignedInEmail').textContent = currentUser.email || '';
+          authSignedOut.hidden = true;
+          authSignedIn.hidden = false;
+        } else {
+          loginLinks.forEach((a) => { a.textContent = 'Login / Sign Up'; });
+          authSignedOut.hidden = false;
+          authSignedIn.hidden = true;
+        }
+      }
+
+      function openAuthModal(defaultMode) {
+        inqForm.hidden = true;
+        inqStatus.hidden = true;
+        modal.querySelector('#wsInfoActions').innerHTML = '';
+        modal.querySelector('#wsInfoTitle').textContent = currentUser ? 'Your Account' : 'Welcome to Your Invites';
+        modal.querySelector('#wsInfoBody').textContent = currentUser
+          ? 'Manage your wedding invitations, RSVPs, and orders.'
+          : 'Log in or create a free account to save and manage your wedding invitation website.';
+        setAuthMode(defaultMode || 'login');
+        authBox.hidden = false;
+        modal.hidden = false;
+      }
+
+      authTabLogin.addEventListener('click', () => setAuthMode('login'));
+      authTabSignup.addEventListener('click', () => setAuthMode('signup'));
+
+      loginLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          openAuthModal('login');
+        });
+      });
+
+      modal.querySelector('#wsAuthForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const sb = window.WS_DB && window.WS_DB.getClient ? window.WS_DB.getClient() : null;
+        if (!sb) {
+          authStatus.hidden = false;
+          authStatus.className = 'font-label text-label-sm text-error';
+          authStatus.textContent = 'Account service unavailable. Please refresh and try again.';
+          return;
+        }
+        const email = authEmail.value.trim();
+        const password = authPassword.value;
+        const fullName = authFullName.value.trim();
+        authSubmitBtn.disabled = true;
+        authSubmitBtn.textContent = authMode === 'signup' ? 'Creating account…' : 'Signing in…';
+        authStatus.hidden = true;
+
+        try {
+          if (authMode === 'signup') {
+            const { data, error } = await sb.auth.signUp({
+              email,
+              password,
+              options: {
+                data: { full_name: fullName },
+                emailRedirectTo: location.origin + '/dashboard.html'
+              }
+            });
+            if (error) throw error;
+            authStatus.hidden = false;
+            if (data && data.session && data.user) {
+              applyUserUI(data.user);
+              modal.querySelector('#wsInfoTitle').textContent = 'Your Account';
+              modal.querySelector('#wsInfoBody').textContent = 'Your account is ready! Manage your invitations below.';
+            } else {
+              authStatus.className = 'font-label text-label-sm text-success';
+              authStatus.textContent = 'Account created! Please check your email inbox to confirm your address, then log in.';
+            }
+          } else {
+            const { data, error } = await sb.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            applyUserUI(data.user);
+            modal.querySelector('#wsInfoTitle').textContent = 'Your Account';
+            modal.querySelector('#wsInfoBody').textContent = 'Signed in successfully! Choose where you would like to go.';
+          }
+        } catch (err) {
+          authStatus.hidden = false;
+          authStatus.className = 'font-label text-label-sm text-error';
+          authStatus.textContent = (err && err.message) ? err.message : 'Authentication failed. Please try again.';
+        } finally {
+          authSubmitBtn.disabled = false;
+          authSubmitBtn.textContent = authMode === 'signup' ? 'Create Account' : 'Log In';
+        }
+      });
+
+      authForgotBtn.addEventListener('click', async () => {
+        const email = authEmail.value.trim();
+        if (!email) {
+          authStatus.hidden = false;
+          authStatus.className = 'font-label text-label-sm text-error';
+          authStatus.textContent = 'Enter your email address first, then click Forgot password.';
+          authEmail.focus();
+          return;
+        }
+        const sb = window.WS_DB && window.WS_DB.getClient ? window.WS_DB.getClient() : null;
+        if (!sb) return;
+        const { error } = await sb.auth.resetPasswordForEmail(email, {
+          redirectTo: location.origin + '/dashboard.html'
+        });
+        authStatus.hidden = false;
+        if (error) {
+          authStatus.className = 'font-label text-label-sm text-error';
+          authStatus.textContent = error.message;
+        } else {
+          authStatus.className = 'font-label text-label-sm text-success';
+          authStatus.textContent = 'Password reset link sent! Please check your email.';
+        }
+      });
+
+      authSignOutBtn.addEventListener('click', async () => {
+        const sb = window.WS_DB && window.WS_DB.getClient ? window.WS_DB.getClient() : null;
+        if (sb) await sb.auth.signOut();
+        applyUserUI(null);
+        modal.querySelector('#wsInfoTitle').textContent = 'Welcome to Your Invites';
+        modal.querySelector('#wsInfoBody').textContent = 'You have been signed out.';
+      });
+
+      if (window.WS_DB && window.WS_DB.getClient) {
+        const sbInit = window.WS_DB.getClient();
+        if (sbInit) {
+          sbInit.auth.getSession().then(({ data }) => {
+            applyUserUI(data && data.session ? data.session.user : null);
+          }).catch(() => {});
+          sbInit.auth.onAuthStateChange((_ev, session) => {
+            applyUserUI(session ? session.user : null);
+          });
+        }
+      }
+
+      if (location.hash === '#login') {
+        openAuthModal('login');
+      }
+
       Object.keys(INFO_MODAL_COPY).forEach((hash) => {
         document.querySelectorAll(`a[href="${hash}"]`).forEach((link) => {
           link.addEventListener('click', (e) => {
@@ -1188,6 +1385,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const info = INFO_MODAL_COPY[hash];
             modal.querySelector('#wsInfoTitle').textContent = info.title;
             modal.querySelector('#wsInfoBody').textContent = info.body;
+            authBox.hidden = true;
             inqForm.hidden = (hash !== '#contact' && hash !== '#whatsapp');
             inqStatus.hidden = true;
             const actionsWrap = modal.querySelector('#wsInfoActions');

@@ -100,11 +100,14 @@ globalThis.tailwind.config = {
       </div>
     </header>
 
-    <!-- Local Demo Notice -->
+    <!-- Customer Account Bar -->
     <div class="bg-secondary-container/70 border-b border-outline-variant">
       <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-on-secondary-container">
-        <span>Customer Dashboard (Local Browser Demo) — drafts, plans, and payments shown here are stored in this browser until the Cloudflare backend is connected.</span>
-        <a href="admin.html" class="underline font-semibold whitespace-nowrap">Admin Panel →</a>
+        <span id="dashAuthNotice">Your Invites Customer Dashboard — manage your wedding invitations, RSVPs, and orders.</span>
+        <div class="flex items-center gap-3">
+          <a id="dashSignInLink" href="index.html#login" class="underline font-semibold whitespace-nowrap">Log In / Sign Up →</a>
+          <button id="dashSignOutBtn" type="button" hidden class="underline font-semibold whitespace-nowrap">Sign Out</button>
+        </div>
       </div>
     </div>
 
@@ -308,7 +311,7 @@ globalThis.tailwind.config = {
     </div>
 
     <footer class="bg-surface-container border-t border-outline-variant py-6 text-center text-xs text-on-surface-variant">
-      Your Invites · Indore, Madhya Pradesh, India · <a href="index.html" class="text-primary underline">Homepage</a> · <a href="pricing.html" class="text-primary underline">Pricing</a> · <a href="admin.html" class="text-primary underline">Admin Panel</a>
+      Your Invites · Indore, Madhya Pradesh, India · <a href="index.html" class="text-primary underline">Homepage</a> · <a href="pricing.html" class="text-primary underline">Pricing</a>
     </footer>
   </div>
 
@@ -578,6 +581,38 @@ globalThis.tailwind.config = {
           st.textContent = 'Could not save inquiry: ' + (res.error || 'Try again');
         }
       });
+
+      if (window.WS_DB && window.WS_DB.getClient) {
+        const sbDash = window.WS_DB.getClient();
+        if (sbDash) {
+          const notice = document.getElementById('dashAuthNotice');
+          const signInLink = document.getElementById('dashSignInLink');
+          const signOutBtn = document.getElementById('dashSignOutBtn');
+          function syncDashAuth(user) {
+            if (user) {
+              const name = (user.user_metadata && user.user_metadata.full_name) || '';
+              if (notice) notice.textContent = 'Signed in as ' + (name ? name + ' (' + user.email + ')' : user.email);
+              if (signInLink) signInLink.hidden = true;
+              if (signOutBtn) signOutBtn.hidden = false;
+              const accNameEl = document.getElementById('accName');
+              const accEmailEl = document.getElementById('accEmail');
+              if (accNameEl && !accNameEl.value && name) accNameEl.value = name;
+              if (accEmailEl && !accEmailEl.value && user.email) accEmailEl.value = user.email;
+            } else {
+              if (notice) notice.textContent = 'Your Invites Customer Dashboard — sign in to manage your account across devices.';
+              if (signInLink) signInLink.hidden = false;
+              if (signOutBtn) signOutBtn.hidden = true;
+            }
+          }
+          sbDash.auth.getSession().then(({ data }) => syncDashAuth(data && data.session ? data.session.user : null)).catch(() => {});
+          if (signOutBtn) {
+            signOutBtn.addEventListener('click', async () => {
+              await sbDash.auth.signOut();
+              syncDashAuth(null);
+            });
+          }
+        }
+      }
 
       renderAll();
       renderRsvps('all');
